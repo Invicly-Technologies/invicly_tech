@@ -35,6 +35,8 @@
   --color-iv-muted: #6B6C67;
   --color-iv-line: #DDDDD6;
   --color-iv-line-strong: #BDBDB5;
+  --color-iv-night: #171717;
+  --color-iv-accent: #315B4B;
   --font-iv-display: var(--font-manrope-display), system-ui, sans-serif;
   --font-iv-sans: var(--font-inter), system-ui, sans-serif;
 }
@@ -370,6 +372,22 @@ html:not([data-theme="light"]) .logo-on-light { display: none; }
 
 /* ---------- Invicly brand system (redesign). Scoped to .ivx so Learn and Blog are untouched. ---------- */
 html:has(.ivx) { background: var(--color-iv-paper); color-scheme: light; }
+/* Dark theme for the brand pages: same structure, tokens swapped. --color-iv-night stays darkest for feature bands. */
+html:not([data-theme="light"]):has(.ivx) { background: #0F100F; color-scheme: dark; }
+html:not([data-theme="light"]) .ivx {
+  --color-iv-ink: #EDEDE8;
+  --color-iv-paper: #0F100F;
+  --color-iv-stone: #171816;
+  --color-iv-text2: #B4B5AF;
+  --color-iv-muted: #8D8E88;
+  --color-iv-line: #262724;
+  --color-iv-line-strong: #3A3B37;
+  --color-iv-night: #070707;
+  --color-iv-forest: #7DB89D;
+  --color-iv-deep: #5E9C80;
+  --color-iv-accent: #4F8C73;
+  --btn-bg: #EDEDE8; --btn-fg: #0F100F;
+}
 .ivx {
   /* Semantic tokens */
   --brand-primary: var(--color-iv-forest);
@@ -403,15 +421,40 @@ html:has(.ivx) { background: var(--color-iv-paper); color-scheme: light; }
 .ivx .iv-lead { font-size: clamp(1.0625rem, 1.4vw, 1.25rem); line-height: 1.6; color: var(--text-secondary); }
 .ivx .iv-label { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
 .ivx .iv-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 6px; font-weight: 600; font-size: 15px; transition: background-color .2s, color .2s, border-color .2s; }
-.ivx .iv-btn-primary { background: var(--surface-dark); color: #fff; }
-.ivx .iv-btn-primary:hover { background: var(--brand-primary); }
+.ivx .iv-btn-primary { background: var(--btn-bg, #171717); color: var(--btn-fg, #fff); }
+.ivx .iv-btn-primary:hover { background: var(--color-iv-accent); color: #fff; }
 .ivx .iv-btn-secondary { border: 1px solid var(--border-strong); color: var(--text-primary); background: transparent; }
 .ivx .iv-btn-secondary:hover { border-color: var(--text-primary); }
-.ivx .iv-btn-onDark { background: #fff; color: var(--text-primary); }
-.ivx .iv-btn-onDark:hover { background: var(--color-iv-stone); }
+.ivx .iv-btn-onDark { background: #F7F7F4; color: #171717; }
+.ivx .iv-btn-onDark:hover { background: #fff; }
 .ivx .iv-link { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--text-primary); text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 5px; transition: text-decoration-color .2s, color .2s; }
 .ivx .iv-link:hover { text-decoration-color: var(--brand-primary); color: var(--brand-primary); }
 .ivx .iv-arrow { transition: transform .2s; }
 .ivx a:hover .iv-arrow { transform: translateX(3px); }
-.ivx .iv-shot { border: 1px solid var(--border-subtle); border-radius: 10px; overflow: hidden; background: #fff; box-shadow: 0 1px 2px rgba(23,23,23,.04), 0 24px 48px -32px rgba(23,23,23,.28); }
+.ivx .iv-shot { border: 1px solid var(--border-subtle); border-radius: 10px; overflow: hidden; background: var(--color-iv-stone); box-shadow: 0 1px 2px rgba(23,23,23,.04), 0 24px 48px -32px rgba(23,23,23,.28); }
+/* Motion: the mark assembles once; sections rise in as they enter (scroll-driven, no JS, progressive). */
+@keyframes iv-in-l { from { transform: translate(-46px, 26px); opacity: 0; } }
+@keyframes iv-in-r { from { transform: translate(46px, -26px); opacity: 0; } }
+@keyframes iv-in-c { from { transform: scale(.6); opacity: 0; } }
+.ivx .iv-mark-a { animation: iv-in-l .9s cubic-bezier(.2,.8,.2,1) .15s both; }
+.ivx .iv-mark-b { animation: iv-in-c .7s cubic-bezier(.2,.8,.2,1) .55s both; transform-origin: 159px 214px; }
+.ivx .iv-mark-c { animation: iv-in-r .9s cubic-bezier(.2,.8,.2,1) .15s both; }
+@keyframes iv-rise { from { opacity: 0; transform: translateY(28px); } }
+@supports (animation-timeline: view()) {
+  .ivx .iv-reveal { animation: iv-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 40%; }
+}
+.ivx .iv-zoom img { transition: transform .7s cubic-bezier(.2,.8,.2,1); }
+.ivx .iv-zoom:hover img { transform: scale(1.025); }
+.ivx .iv-word { transition: color .3s; }
+.ivx .iv-word:hover { color: var(--color-iv-forest); }
 @media (prefers-reduced-motion: reduce) { .ivx *, .ivx *::before, .ivx *::after { transition: none !important; animation: none !important; } }
+/* Forms on brand pages */
+.ivx .lbl { display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: var(--color-iv-ink); }
+.ivx .fld { background-color: var(--color-iv-paper); border: 1px solid var(--color-iv-line-strong); border-radius: 6px; color: var(--color-iv-ink); }
+.ivx .fld::placeholder { color: var(--color-iv-muted); }
+.ivx .fld:focus { border-color: var(--color-iv-forest); box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-iv-forest) 25%, transparent); }
+.ivx .fld[aria-invalid="true"] { border-color: var(--state-error); }
+.ivx select.fld { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23777873' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");; background-repeat: no-repeat; background-position: right 16px center; }
+.ivx .iv-err { color: var(--state-error); }
+.ivx .iv-alert { color: var(--state-error); border-color: color-mix(in oklab, var(--state-error) 40%, transparent); background: color-mix(in oklab, var(--state-error) 8%, transparent); }
+html:not([data-theme="light"]) .ivx { --state-error: #F08A7E; --state-success: #7DB89D; }

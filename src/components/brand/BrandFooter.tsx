@@ -31,7 +31,7 @@ export function BrandFooter() {
     <footer className="border-t border-iv-line bg-iv-paper">
       <div className="iv-wrap grid gap-12 py-16 md:grid-cols-12 md:py-20">
         <div className="md:col-span-4">
-          <FullLogo height={34} tone="onLight" />
+          <FullLogo height={34} />
           <p className="mt-6 max-w-[30ch] font-[family-name:var(--font-iv-display)] text-xl font-semibold leading-snug">
             Think. Build. Invicly.
           </p>

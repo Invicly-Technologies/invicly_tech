@@ -11,10 +11,11 @@ Strategy: redesigned pages move from `src/app/(site)` into `src/app/(brand)` one
 | Task | Module | Status | Verification | Remaining |
 |---|---|---|---|---|
 | Vector logo set | Brand | Done | Visual review approved | — |
-| Design tokens + fonts | Design system | Done (corporate scope) | tsc, visual | Dark mode for corporate pages |
+| Design tokens + fonts + light/dark theme | Design system | Done (corporate scope) | tsc, screenshots in dark | Light theme re-check after toggle |
 | Header / mobile nav / footer | Corporate | Done | Desktop + 390px screenshots | Keyboard pass with screen reader |
-| Homepage (10 sections) | Corporate | Prototype | Desktop + mobile screenshots, tsc | Review; article thumbnails use old OG style |
-| About, Services, service pages, Products, product pages, Contact | Corporate | Not started | — | Service detail pages are new routes |
+| Homepage (10 sections) | Corporate | Done | Desktop + mobile screenshots, tsc | Article thumbnails use old OG style |
+| Services, Products, 4 product pages, About, Contact | Corporate | Done | All return 200; screenshots; contact API test with budget field | Per-service detail pages (`/services/[slug]`) not built: need service-specific copy |
+| Contact budget field | Corporate | Done | API accepted and logged budget | Verify SMTP delivery in production |
 | Legal pages | Corporate | Blocked | — | Needs legal text |
 | Learn redesign | Learn | Not started | — | Must keep auth/plans/notes intact |
 | Blog redesign + OG images | Blog | Not started | — | — |

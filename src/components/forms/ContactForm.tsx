@@ -5,7 +5,7 @@ import { CheckCircle2, Loader2 } from "lucide-react";
 import { useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-import { serviceOptions } from "@/data/services";
+import { budgetOptions, serviceOptions } from "@/data/services";
 import { site } from "@/data/site";
 import { sendContact } from "@/lib/contact";
 
@@ -14,6 +14,7 @@ const schema = z.object({
   email: z.string().trim().email("Please enter a valid email address."),
   company: z.string().trim().optional(),
   service: z.string().min(1, "Please choose a service."),
+  budget: z.string().optional(),
   message: z.string().trim().min(10, "Please add a few more details (10 characters or more)."),
   _honey: z.string().optional(),
 });
@@ -33,7 +34,7 @@ export function ContactForm() {
     formState: { errors },
   } = useForm<FormValues>({
     resolver: zodResolver(schema),
-    defaultValues: { service: serviceOptions[0], company: "", _honey: "" },
+    defaultValues: { service: serviceOptions[0], budget: budgetOptions[0], company: "", _honey: "" },
   });
 
   const onSubmit = async (values: FormValues) => {
@@ -58,13 +59,13 @@ export function ContactForm() {
 
   const fieldErr = (id: keyof FormValues) =>
     errors[id] ? (
-      <p id={`${id}-err`} className="mt-1.5 text-[13px] text-danger">
+      <p id={`${id}-err`} className="iv-err mt-1.5 text-[13px]">
         {errors[id]?.message}
       </p>
     ) : null;
 
   return (
-    <div className="relative min-w-0 flex-[1_1_520px] rounded-[28px] border border-fg/[.12] bg-card p-6 shadow-[0_40px_90px_-40px_rgba(10,132,255,.5)] md:p-9">
+    <div className="iv-form relative min-w-0 rounded-[10px] border border-iv-line bg-iv-stone p-6 md:p-9">
       <AnimatePresence mode="wait">
         {status === "success" ? (
           <motion.div
@@ -76,10 +77,10 @@ export function ContactForm() {
             role="status"
             aria-live="polite"
           >
-            <CheckCircle2 size={56} className="text-[#34D399]" aria-hidden="true" />
+            <CheckCircle2 size={48} className="text-iv-forest" aria-hidden="true" />
             <h2 className="mt-5 text-3xl font-bold">Message sent.</h2>
-            <p className="mt-3 max-w-sm leading-relaxed text-muted">Thanks for reaching out. We reply within one business day.</p>
-            <button type="button" className="btn btn-ghost mt-8" onClick={() => setStatus("idle")}>
+            <p className="mt-3 max-w-sm leading-relaxed text-iv-text2">Thanks for reaching out. We reply within one business day.</p>
+            <button type="button" className="iv-btn iv-btn-secondary mt-8" onClick={() => setStatus("idle")}>
               Send another message
             </button>
           </motion.div>
@@ -99,7 +100,7 @@ export function ContactForm() {
               </div>
               <div>
                 <label className="lbl" htmlFor="email">
-                  Email
+                  Business email
                 </label>
                 <input className="fld" id="email" type="email" autoComplete="email" placeholder="you@company.com" aria-invalid={!!errors.email} aria-describedby={errors.email ? "email-err" : undefined} {...register("email")} />
                 {fieldErr("email")}
@@ -118,12 +119,24 @@ export function ContactForm() {
                 </label>
                 <select className="fld" id="service" {...register("service")}>
                   {serviceOptions.map((o) => (
-                    <option key={o} value={o} className="bg-panel">
+                    <option key={o} value={o}>
                       {o}
                     </option>
                   ))}
                 </select>
               </div>
+            </div>
+            <div>
+              <label className="lbl" htmlFor="budget">
+                Project budget (optional)
+              </label>
+              <select className="fld" id="budget" {...register("budget")}>
+                {budgetOptions.map((o) => (
+                  <option key={o} value={o}>
+                    {o}
+                  </option>
+                ))}
+              </select>
             </div>
             <div>
               <label className="lbl" htmlFor="message">
@@ -142,16 +155,16 @@ export function ContactForm() {
             </div>
 
             {status === "error" && (
-              <div role="alert" className="rounded-xl border border-[#FF7A7A]/40 bg-[#FF7A7A]/10 p-4 text-sm leading-relaxed text-danger">
+              <div role="alert" className="iv-alert rounded-md border p-4 text-sm leading-relaxed">
                 {error || "Something went wrong."} You can also email us directly at{" "}
-                <a className="font-bold text-fg underline" href={`mailto:${site.email}`}>
+                <a className="font-semibold underline" href={`mailto:${site.email}`}>
                   {site.email}
                 </a>
                 .
               </div>
             )}
 
-            <button type="submit" disabled={status === "sending"} className="btn btn-primary min-h-[56px] w-full font-sans disabled:cursor-wait disabled:opacity-70">
+            <button type="submit" disabled={status === "sending"} className="iv-btn iv-btn-primary min-h-[52px] w-full justify-center disabled:cursor-wait disabled:opacity-70">
               {status === "sending" ? (
                 <>
                   <Loader2 size={18} className="animate-spin" aria-hidden="true" /> Sending…
@@ -160,7 +173,7 @@ export function ContactForm() {
                 "Send message"
               )}
             </button>
-            <p className="text-[13px] leading-normal text-quiet">Your message goes straight to our inbox. We never share your details.</p>
+            <p className="text-[13px] leading-normal text-iv-muted">Your message goes straight to our inbox and is only used to reply to you. We never share your details.</p>
           </motion.form>
         )}
       </AnimatePresence>

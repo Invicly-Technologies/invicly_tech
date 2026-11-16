@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { FullLogo } from "@/components/ui/Logo";
 import { brandNav } from "@/data/site";
+import { ThemeToggle } from "@/components/learn/ThemeToggle";
 
 function isActive(pathname: string, href: string) {
   if (href === "/") return pathname === "/";
@@ -51,7 +52,7 @@ export function BrandHeader() {
     >
       <div className="iv-wrap flex h-[72px] items-center justify-between gap-6">
         <Link href="/" aria-label="Invicly Technologies home" className="flex min-h-11 items-center">
-          <FullLogo height={30} tone="onLight" />
+          <FullLogo height={30} />
         </Link>
 
         <nav aria-label="Main" className="hidden lg:block">
@@ -77,6 +78,7 @@ export function BrandHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <ThemeToggle className="!h-11 !w-11 !rounded-md !border-iv-line !text-iv-ink hover:!translate-y-0 hover:!border-iv-ink hover:!shadow-none" />
           <Link href="/contact/" className="iv-btn iv-btn-primary hidden !min-h-11 sm:inline-flex">
             Start a project
           </Link>

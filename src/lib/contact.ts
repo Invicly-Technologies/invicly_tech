@@ -7,6 +7,8 @@ export type ContactPayload = {
   email: string;
   company?: string;
   service: string;
+  /** Optional budget range. */
+  budget?: string;
   message: string;
   /** Hidden anti-spam field; must stay empty. */
   _honey?: string;

@@ -3,15 +3,9 @@ import Link from "next/link";
 import { capabilityGroups, process, site } from "@/data/site";
 import { services } from "@/data/services";
 import { products, type ProductSlug } from "@/data/products";
+import { shots } from "@/data/productShots";
 import { posts, postHref, BLOG_PUBLISHED } from "@/data/learn/blog";
 
-/* Real images, captured from each product's live website (see docs/redesign/implementation-plan.md). */
-const shots: Record<ProductSlug, { src: string; w: number; h: number; alt: string }> = {
-  flow: { src: "/products/flow.webp", w: 1600, h: 1168, alt: "Flow's My day view with overdue tasks, daily goals and streaks" },
-  spendly: { src: "/products/spendly.webp", w: 900, h: 1088, alt: "Spendly showing money left to spend this month and upcoming card bills and EMIs" },
-  kivo: { src: "/products/kivo.webp", w: 1000, h: 748, alt: "Kivo Control showing a lifetime license with production and staging installations" },
-  unreel: { src: "/products/unreel.webp", w: 900, h: 1181, alt: "Unreel's Today screen with Sprout the plant and a count of reels and shorts" },
-};
 const P = Object.fromEntries(products.map((p) => [p.slug, p])) as Record<ProductSlug, (typeof products)[number]>;
 
 const Arrow = () => (
@@ -19,6 +13,25 @@ const Arrow = () => (
     →
   </span>
 );
+
+/* Mark geometry from scripts/brand/build-logos.py (318 x 428 units). */
+function ModularMark() {
+  return (
+    <svg viewBox="-60 -40 438 508" className="h-auto w-full">
+      <defs>
+        <pattern id="iv-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+          <path d="M40 0H0V40" fill="none" stroke="var(--color-iv-line)" strokeWidth="1" />
+        </pattern>
+      </defs>
+      <rect x="-60" y="-40" width="438" height="508" fill="url(#iv-grid)" />
+      <line x1="-60" y1="214" x2="378" y2="214" stroke="var(--color-iv-line-strong)" strokeDasharray="4 6" />
+      <line x1="159" y1="-40" x2="159" y2="468" stroke="var(--color-iv-line-strong)" strokeDasharray="4 6" />
+      <path className="iv-mark-a" d="M0,93 L163.2,0 L295,0 L295,37.9 L0,206 Z" fill="var(--color-iv-ink)" />
+      <path className="iv-mark-b" d="M83,192.7 L235,106.1 L235,235.3 L83,322 Z" fill="var(--color-iv-accent)" />
+      <path className="iv-mark-c" d="M318,335 L154.8,428 L23,428 L23,390.1 L318,222 Z" fill="var(--color-iv-ink)" />
+    </svg>
+  );
+}
 
 /* 2 — Hero */
 export function Hero() {
@@ -43,15 +56,9 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Composition of real product screens: Flow on desktop, Unreel on Android. */}
-        <div className="relative lg:col-span-6" aria-label="Flow and Unreel, two Invicly products" role="group">
-          <figure className="iv-shot ml-0 bg-iv-ink lg:ml-6">
-            <Image src={shots.flow.src} alt={shots.flow.alt} width={shots.flow.w} height={shots.flow.h} priority sizes="(min-width:1024px) 600px, 100vw" className="h-auto w-full" />
-          </figure>
-          <figure className="iv-shot absolute -bottom-8 right-2 w-[34%] max-w-[210px] !rounded-[18px] bg-iv-paper md:right-6 lg:-bottom-12 lg:-right-2">
-            <Image src={shots.unreel.src} alt={shots.unreel.alt} width={shots.unreel.w} height={shots.unreel.h} sizes="210px" className="h-auto w-full" />
-          </figure>
-          <p className="mt-6 max-w-[60%] font-mono text-[12px] leading-relaxed text-iv-muted lg:ml-6">Flow on the web · Unreel on Android</p>
+        {/* The Modular I, drawn large on a construction grid. */}
+        <div className="hidden lg:col-span-5 lg:col-start-8 lg:block" aria-hidden="true">
+          <ModularMark />
         </div>
       </div>
     </section>
@@ -114,7 +121,7 @@ export function Capabilities() {
             const items = g.services.map((s) => bySlug[s]);
             const tags = [...new Set(items.flatMap((s) => s.tags))].slice(0, 5);
             return (
-              <li key={g.key} className="grid gap-6 border-b border-iv-line-strong py-10 md:grid-cols-12 md:gap-8">
+              <li key={g.key} className="iv-reveal grid gap-6 border-b border-iv-line-strong py-10 md:grid-cols-12 md:gap-8">
                 <p className="font-mono text-[13px] text-iv-muted md:col-span-1">0{i + 1}</p>
                 <div className="md:col-span-4">
                   <h3 className="iv-h3">{g.name}</h3>
@@ -203,7 +210,7 @@ export function Products() {
       </div>
 
       {/* Flow — wide, dark, screenshot-led */}
-      <article className="bg-iv-ink text-white" aria-labelledby="p-flow">
+      <article className="bg-iv-night text-white" aria-labelledby="p-flow">
         <div className="iv-wrap grid gap-12 py-16 md:py-24 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-4">
             <ProductName slug="flow" dark />
@@ -212,7 +219,7 @@ export function Products() {
             <ProductMeta slug="flow" dark />
             <ProductLinks slug="flow" dark />
           </div>
-          <figure className="overflow-hidden rounded-[10px] border border-white/10 lg:col-span-8">
+          <figure className="iv-zoom overflow-hidden rounded-[10px] border border-white/10 lg:col-span-8">
             <Image src={shots.flow.src} alt={shots.flow.alt} width={shots.flow.w} height={shots.flow.h} sizes="(min-width:1024px) 800px, 100vw" className="h-auto w-full" />
           </figure>
         </div>
@@ -220,7 +227,7 @@ export function Products() {
 
       {/* Spendly and Kivo — paired, offset */}
       <div className="iv-wrap grid gap-16 py-16 md:py-24 lg:grid-cols-12 lg:gap-8">
-        <article className="lg:col-span-6" aria-labelledby="p-spendly">
+        <article className="iv-reveal iv-zoom lg:col-span-6" aria-labelledby="p-spendly">
           <div className="flex justify-center rounded-[10px] border border-iv-line bg-[#F5F7F9] px-8 py-10 md:px-16">
             <Image src={shots.spendly.src} alt={shots.spendly.alt} width={shots.spendly.w} height={shots.spendly.h} sizes="(min-width:1024px) 420px, 80vw" className="h-auto w-full max-w-[380px]" />
           </div>
@@ -232,7 +239,7 @@ export function Products() {
             <ProductLinks slug="spendly" />
           </div>
         </article>
-        <article className="lg:col-span-6 lg:mt-40" aria-labelledby="p-kivo">
+        <article className="iv-reveal iv-zoom lg:col-span-6 lg:mt-40" aria-labelledby="p-kivo">
           <div className="rounded-[10px] border border-iv-line bg-white p-6 md:p-10">
             <Image src={shots.kivo.src} alt={shots.kivo.alt} width={shots.kivo.w} height={shots.kivo.h} sizes="(min-width:1024px) 520px, 90vw" className="h-auto w-full" />
           </div>
@@ -247,7 +254,7 @@ export function Products() {
       </div>
 
       {/* Unreel — phone-led, text first */}
-      <article className="border-y border-iv-line bg-[#F8F7F4]" aria-labelledby="p-unreel">
+      <article className="iv-reveal border-y border-iv-line bg-iv-stone" aria-labelledby="p-unreel">
         <div className="iv-wrap grid gap-12 py-16 md:grid-cols-12 md:items-center md:py-20">
           <div className="md:col-span-6 lg:col-span-5">
             <ProductName slug="unreel" />
@@ -256,7 +263,7 @@ export function Products() {
             <ProductMeta slug="unreel" />
             <ProductLinks slug="unreel" />
           </div>
-          <figure className="md:col-span-5 md:col-start-8 lg:col-span-4 lg:col-start-8">
+          <figure className="iv-zoom overflow-hidden rounded-[10px] bg-[#F8F7F4] px-6 pt-6 md:col-span-5 md:col-start-8 lg:col-span-4 lg:col-start-8">
             <Image src={shots.unreel.src} alt={shots.unreel.alt} width={shots.unreel.w} height={shots.unreel.h} sizes="(min-width:768px) 380px, 80vw" className="mx-auto h-auto w-full max-w-[360px]" />
           </figure>
         </div>
@@ -280,7 +287,7 @@ export function Approach() {
           {process.map((s, i) => (
             <li key={s.title} className={`border-b border-iv-line py-10 md:border-b-0 md:py-12 ${i ? "md:border-l md:pl-8" : "md:pr-8"}`}>
               <p className="font-mono text-[13px] text-iv-muted">0{i + 1}</p>
-              <p className={`mt-4 font-[family-name:var(--font-iv-display)] text-[clamp(2.5rem,5vw,4rem)] font-extrabold uppercase leading-none tracking-[-0.03em] ${i === 2 ? "text-iv-forest" : ""}`}>
+              <p className={`mt-4 font-[family-name:var(--font-iv-display)] text-[clamp(2.5rem,5vw,4rem)] iv-word font-extrabold uppercase leading-none tracking-[-0.03em] ${i === 2 ? "text-iv-forest" : ""}`}>
                 {s.title}.
               </p>
               <p className="mt-6 font-semibold">{lines[i]}</p>
@@ -310,7 +317,7 @@ export function Why() {
         </div>
         <ul className="lg:col-span-7 lg:col-start-6">
           {items.map((it) => (
-            <li key={it.t} className="grid gap-2 border-t border-iv-line-strong py-7 sm:grid-cols-[1fr_auto] sm:gap-8">
+            <li key={it.t} className="iv-reveal grid gap-2 border-t border-iv-line-strong py-7 sm:grid-cols-[1fr_auto] sm:gap-8">
               <div>
                 <h3 className="text-[19px] font-bold">{it.t}</h3>
                 <p className="mt-2 max-w-[52ch] text-[15px] leading-relaxed text-iv-text2">{it.b}</p>
@@ -344,7 +351,7 @@ export function Insights() {
         </div>
         <ul className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
           {picks.map((p) => (
-            <li key={p.slug}>
+            <li key={p.slug} className="iv-reveal">
               <Link href={postHref(p.slug)} className="group block">
                 <div className="overflow-hidden rounded-[8px] border border-iv-line">
                   {/* eslint-disable-next-line @next/next/no-img-element -- generated per-article share image */}
@@ -366,7 +373,7 @@ export function Insights() {
 /* 9 — Contact CTA */
 export function ContactCta() {
   return (
-    <section className="bg-iv-ink text-white" aria-labelledby="cta-h">
+    <section className="bg-iv-night text-white" aria-labelledby="cta-h">
       <div className="iv-wrap grid gap-10 py-20 md:py-28 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-8">
           <h2 id="cta-h" className="iv-display !text-white">
