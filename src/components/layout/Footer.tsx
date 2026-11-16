@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { nav, site, socials } from "@/data/site";
 import { products } from "@/data/products";
-import { LogoMark, Wordmark } from "@/components/ui/Logo";
+import { FullLogo } from "@/components/ui/Logo";
 import { FooterWordmark } from "./FooterWordmark";
 
 export function Footer() {
@@ -11,10 +11,7 @@ export function Footer() {
       <div className="wrap">
         <div className="flex flex-wrap justify-between gap-12">
           <div className="flex-[1_1_300px]">
-            <div className="flex items-center gap-2.5">
-              <LogoMark size={40} />
-              <Wordmark />
-            </div>
+            <FullLogo height={48} />
             <p className="mt-4 max-w-[320px] leading-relaxed text-soft">
               {site.tagline}
               <br />

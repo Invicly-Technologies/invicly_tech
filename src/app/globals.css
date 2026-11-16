@@ -351,3 +351,7 @@ a.surface { transition: border-color .2s ease, background-color .2s ease; }
 a.surface:hover { border-color: color-mix(in oklab, var(--color-blue) 55%, transparent); }
 .btn { transition: scale .12s ease, background-color .2s ease, border-color .2s ease; }
 .btn:active { scale: .97; }
+
+/* Brand logo: show the tone that matches the current theme (see components/ui/Logo.tsx). */
+html[data-theme="light"] .logo-on-dark,
+html:not([data-theme="light"]) .logo-on-light { display: none; }

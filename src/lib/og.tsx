@@ -5,7 +5,7 @@ import { join } from "node:path";
 export const ogSize = { width: 1200, height: 630 };
 
 let logo: string | null = null;
-const mark = () => (logo ??= `data:image/png;base64,${readFileSync(join(process.cwd(), "public/brand/invicly-mark-256.png")).toString("base64")}`);
+const mark = () => (logo ??= `data:image/png;base64,${readFileSync(join(process.cwd(), "public/brand/invicly-mark-dark-256.png")).toString("base64")}`);
 
 /** Branded 1200×630 share image used by every Learn page. */
 export function ogImage({ eyebrow, title, subtitle, chips = [] }: { eyebrow: string; title: string; subtitle?: string; chips?: string[] }) {
@@ -28,7 +28,7 @@ export function ogImage({ eyebrow, title, subtitle, chips = [] }: { eyebrow: str
       >
         <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={mark()} width={64} height={46} alt="" />
+          <img src={mark()} width={40} height={53} alt="" />
           <div style={{ display: "flex", fontSize: 34, fontWeight: 800, letterSpacing: -1 }}>
             Invicly<span style={{ color: "#0A84FF" }}>Learn</span>
           </div>

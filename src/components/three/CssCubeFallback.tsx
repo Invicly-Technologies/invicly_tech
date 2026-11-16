@@ -32,7 +32,7 @@ export function CssCubeFallback({ size = 200 }: { size?: number }) {
             className="absolute inset-0 flex items-center justify-center border border-[rgba(90,176,255,.55)] bg-[rgba(10,132,255,.1)] font-display font-bold text-white"
             style={{ transform: f.t, backfaceVisibility: "hidden", fontSize: size * 0.13, boxShadow: "inset 0 0 30px rgba(10,132,255,.25)" }}
           >
-            {f.label === "mark" ? <LogoMark size={size * 0.5} /> : f.label}
+            {f.label === "mark" ? <LogoMark size={size * 0.5} tone="onDark" /> : f.label}
           </div>
         ))}
       </div>

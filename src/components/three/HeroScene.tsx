@@ -85,7 +85,7 @@ function markTexture(onReady: () => void) {
     t.needsUpdate = true;
     onReady();
   };
-  img.src = "/brand/invicly-mark-256.png";
+  img.src = "/brand/invicly-mark-dark-256.png";
   return t;
 }
 

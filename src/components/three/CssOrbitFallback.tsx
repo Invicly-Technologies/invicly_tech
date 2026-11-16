@@ -50,7 +50,7 @@ export function CssOrbitFallback({ size = 360 }: { size?: number }) {
         <div className="absolute inset-0 rounded-[32%] opacity-90 blur-[2px]" style={{ background: "conic-gradient(from var(--angle), #0A84FF, #A78BFA, #34D399, #5AB0FF, #0A84FF)", animation: "border-spin 6s linear infinite" }} />
         <div className="absolute inset-[3px] rounded-[30%] bg-[#050b18]" />
         <div className="absolute inset-0 rounded-full bg-blue/30 blur-2xl" style={{ animation: "pulse-soft 3s ease-in-out infinite" }} />
-        <div className="relative floaty"><LogoMark size={size * 0.17} /></div>
+        <div className="relative floaty"><LogoMark size={size * 0.17} tone="onDark" /></div>
       </div>
     </div>
   );

@@ -31,7 +31,7 @@ export function LogoCore() {
         <span className="absolute inset-[2px] rounded-[inherit] bg-[linear-gradient(160deg,#0b1a33,#050b18_60%)] shadow-[inset_0_1px_0_rgba(255,255,255,.12)]" />
         <span className="absolute -inset-6 rounded-full bg-blue/25 blur-2xl" style={{ animation: "pulse-soft 3.2s ease-in-out infinite" }} />
         <span className="relative floaty">
-          <LogoMark size={92} />
+          <LogoMark size={92} tone="onDark" />
         </span>
       </div>
     </div>
