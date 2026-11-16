@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
-import { Search } from "lucide-react";
+import { ArrowRight, Search } from "lucide-react";
 import { PathIcon } from "@/components/learn/bits";
 import type { PathIconName } from "@/data/learn/types";
 import { cn } from "@/lib/cn";
@@ -67,13 +67,21 @@ export function PathBrowser({ paths, categories }: { paths: PathCard[]; categori
               ))}
               {p.tools.length > 5 && <span className="chp">+{p.tools.length - 5}</span>}
             </div>
-            <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-bold text-blue-light group-hover:text-fg">
-              View roadmap
-            </span>
+            <div className="mt-auto pt-5">
+              <span className="flex items-center justify-between border-t border-fg/10 pt-4 text-sm font-bold text-blue-light group-hover:text-fg">
+                View roadmap
+                <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" aria-hidden />
+              </span>
+            </div>
           </Link>
         ))}
       </div>
-      {list.length === 0 && <p className="mt-10 text-center text-muted">No paths match “{q}”. Try another word, or build your own plan.</p>}
+      {list.length === 0 && (
+        <div className="mt-8 rounded-3xl border border-dashed border-fg/15 px-6 py-14 text-center">
+          <p className="font-semibold text-fg">No paths match “{q}”</p>
+          <p className="mt-1 text-sm text-muted">Try another word, or <Link href="/learn/plans/new/" className="font-semibold text-blue-light hover:text-fg">build your own plan</Link>.</p>
+        </div>
+      )}
     </div>
   );
 }

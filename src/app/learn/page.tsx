@@ -29,6 +29,9 @@ const features = [
   { Icon: MailCheck, title: "Your data, your account", body: "Verified email sign-in and password reset. Progress syncs across every device." },
 ];
 
+const totalTopics = paths.reduce((s, p) => s + pathTopicCount(p), 0);
+const totalHours = Math.round(paths.reduce((s, p) => s + pathHours(p), 0));
+
 export default function LearnHome() {
   return (
     <>
@@ -45,9 +48,18 @@ export default function LearnHome() {
         }}
       />
       <section className="relative overflow-hidden border-b border-fg/10">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 opacity-60 [background-image:linear-gradient(to_right,color-mix(in_oklab,var(--color-fg)_6%,transparent)_1px,transparent_1px),linear-gradient(to_bottom,color-mix(in_oklab,var(--color-fg)_6%,transparent)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_70%_60%_at_70%_40%,black,transparent)]"
+        />
+        <div aria-hidden className="pointer-events-none absolute -right-40 -top-40 size-[520px] rounded-full bg-blue/10 blur-3xl" />
         <div className="wrap relative grid grid-cols-1 items-center gap-12 py-16 md:py-24 lg:grid-cols-[1.15fr_1fr]">
           <div className="hero-in">
-            <h1 className="text-[42px] font-extrabold leading-[1.04] tracking-[-2px] md:text-[64px]">
+            <span className="inline-flex items-center gap-2 rounded-full border border-fg/15 bg-fg/[0.04] px-3 py-1 text-[13px] font-semibold text-muted">
+              <span className="size-1.5 rounded-full bg-blue" aria-hidden />
+              Free learning paths &amp; study planner
+            </span>
+            <h1 className="mt-5 text-[42px] font-extrabold leading-[1.04] tracking-[-2px] md:text-[64px]">
               Study plans you&apos;ll <span className="text-shimmer">actually finish.</span>
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">
@@ -61,6 +73,19 @@ export default function LearnHome() {
               </a>
             </div>
             <p className="mt-4 text-sm text-quiet">Browsing every path is open. An account is only needed to save a plan and track progress.</p>
+            <dl className="mt-10 grid max-w-md grid-cols-3 divide-x divide-fg/10 border-t border-fg/10 pt-6">
+              {[
+                [paths.length, "paths"],
+                [totalTopics, "topics"],
+                [`${totalHours}h`, "guided study"],
+              ].map(([v, l], i) => (
+                <div key={l} className={i ? "pl-5" : "pr-5"}>
+                  <dt className="sr-only">{l}</dt>
+                  <dd className="text-[28px] font-extrabold tracking-tight text-fg">{v}</dd>
+                  <dd className="text-[13px] text-quiet">{l}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
 
           <PlanDemo />
@@ -68,8 +93,8 @@ export default function LearnHome() {
       </section>
 
       <section id="paths" className="wrap scroll-mt-20 py-16 md:py-20">
+        <p className="eyebrow">Learning paths</p>
         <h2 className="mt-3 text-[32px] font-bold tracking-[-1.2px] md:text-[42px]">Pick where you want to go</h2>
-        <p className="mt-2 text-sm text-quiet">{paths.length} paths, {paths.reduce((s, p) => s + pathTopicCount(p), 0)} topics and {Math.round(paths.reduce((s, p) => s + pathHours(p), 0))} hours of guided study</p>
         <p className="mt-3 max-w-2xl text-muted">Each path is broken into modules and topics with time estimates and links to the official docs. Open one to see the roadmap as a list or a mind map.</p>
         <div className="mt-8">
           <PathBrowser
@@ -92,14 +117,16 @@ export default function LearnHome() {
 
       <section className="border-y border-fg/10 bg-deep py-16 md:py-20">
         <div className="wrap">
-          <ol className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
+          <p className="eyebrow">How it works</p>
+          <h2 className="mt-3 text-[32px] font-bold tracking-[-1.2px] md:text-[42px]">From roadmap to done in three steps</h2>
+          <ol className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
             {[
               ["Choose a path", "Start from a default path, drop the modules you already know, or write your own."],
               ["Fit it to your time", "Set your start date, study days and hours a day, or the date you want to finish by."],
               ["Show up and tick it off", "Your dashboard shows what is due today. Mark topics done, log time and watch the charts move."],
             ].map(([t, b], i) => (
               <li key={t} className="surface rounded-2xl p-6">
-                <div className="font-mono text-[13px] text-blue">{String(i + 1).padStart(2, "0")}</div>
+                <div className="grid size-10 place-items-center rounded-full border border-blue/40 bg-blue/10 font-mono text-[13px] font-bold text-blue-light">{String(i + 1).padStart(2, "0")}</div>
                 <h3 className="mt-3 text-xl font-bold">{t}</h3>
                 <p className="mt-2 leading-relaxed text-soft">{b}</p>
               </li>
@@ -109,11 +136,15 @@ export default function LearnHome() {
       </section>
 
       <section className="wrap py-16 md:py-20">
+        <p className="eyebrow">Features</p>
         <h2 className="mt-3 text-[32px] font-bold tracking-[-1.2px] md:text-[42px]">Built for actually finishing</h2>
+        <p className="mt-3 max-w-2xl text-muted">Everything you need to keep going after week one, in one free planner.</p>
         <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {features.map((f) => (
-            <div key={f.title} className="surface rounded-2xl p-6">
-              <f.Icon className="text-blue-light" size={24} aria-hidden />
+            <div key={f.title} className="surface rounded-2xl p-6 transition-colors hover:border-blue/40">
+              <span className="grid size-11 place-items-center rounded-xl bg-blue/10 ring-1 ring-blue/25">
+                <f.Icon className="text-blue-light" size={22} aria-hidden />
+              </span>
               <h3 className="mt-4 text-lg font-bold">{f.title}</h3>
               <p className="mt-2 text-[15px] leading-relaxed text-soft">{f.body}</p>
             </div>
