@@ -1,4 +1,7 @@
 @import "tailwindcss";
+/* Lesson content contains code samples (e.g. Ansible "[all:vars]") that Tailwind would otherwise read as class names. */
+@source not "../data/learn/extra";
+@source not "../data/learn/explainers";
 
 @theme {
   --radius-2xl: 0.875rem;
