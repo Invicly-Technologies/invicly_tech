@@ -1,13 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Manrope, Poppins } from "next/font/google";
+import { Inter, JetBrains_Mono, Manrope } from "next/font/google";
 import "./globals.css";
 import { site } from "@/data/site";
 import { themeBootScript } from "@/lib/learn/theme";
 import { ScrollbarAutoHide } from "@/components/layout/ScrollbarAutoHide";
 import { SiteBackground } from "@/components/layout/SiteBackground";
 
-const poppins = Poppins({ subsets: ["latin"], weight: ["600", "700", "800"], variable: "--font-poppins", display: "swap" });
-const manrope = Manrope({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-manrope", display: "swap" });
 const manropeDisplay = Manrope({ subsets: ["latin"], weight: ["500", "600", "700", "800"], variable: "--font-manrope-display", display: "swap" });
 const inter = Inter({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-inter", display: "swap" });
 const jetbrains = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-jetbrains", display: "swap" });
@@ -53,8 +51,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#000000" },
-    { media: "(prefers-color-scheme: light)", color: "#f4f6fb" },
+    { media: "(prefers-color-scheme: dark)", color: "#0F100F" },
+    { media: "(prefers-color-scheme: light)", color: "#F7F7F4" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -89,7 +87,7 @@ const jsonLd = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     // suppressHydrationWarning: the boot script sets data-theme on <html> before React hydrates.
-    <html lang="en" data-theme="dark" suppressHydrationWarning className={`${poppins.variable} ${manrope.variable} ${manropeDisplay.variable} ${inter.variable} ${jetbrains.variable}`}>
+    <html lang="en" data-theme="dark" suppressHydrationWarning className={`${manropeDisplay.variable} ${inter.variable} ${jetbrains.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
       </head>
@@ -97,7 +95,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteBackground />
         <a
           href="#main"
-          className="fixed left-4 top-4 z-[100] -translate-y-24 rounded-full bg-blue-fill px-5 py-3 font-bold text-white transition-transform focus:translate-y-0"
+          className="fixed left-4 top-4 z-[100] -translate-y-24 rounded-md bg-blue-fill px-5 py-3 font-bold text-white transition-transform focus:translate-y-0"
         >
           Skip to content
         </a>

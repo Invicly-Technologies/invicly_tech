@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { products } from "@/data/products";
+import { services } from "@/data/services";
 import { site } from "@/data/site";
 import { paths } from "@/data/learn/paths";
 import { posts, postHref, seriesHref, BLOG_MODIFIED } from "@/data/learn/blog";
@@ -21,6 +22,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/learn/", 0.9, "weekly"),
     entry("/products/", 0.8),
     entry("/services/", 0.8),
+    ...services.map((s) => entry(`/services/${s.slug}/`, 0.7)),
+    entry("/privacy-policy/", 0.3, "yearly"),
+    entry("/terms/", 0.3, "yearly"),
     entry("/about/", 0.6),
     entry("/contact/", 0.6),
     ...products.map((p) => entry(`/products/${p.slug}/`, 0.7)),

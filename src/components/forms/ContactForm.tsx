@@ -5,7 +5,7 @@ import { CheckCircle2, Loader2 } from "lucide-react";
 import { useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-import { budgetOptions, serviceOptions } from "@/data/services";
+import { serviceOptions } from "@/data/services";
 import { site } from "@/data/site";
 import { sendContact } from "@/lib/contact";
 
@@ -14,7 +14,6 @@ const schema = z.object({
   email: z.string().trim().email("Please enter a valid email address."),
   company: z.string().trim().optional(),
   service: z.string().min(1, "Please choose a service."),
-  budget: z.string().optional(),
   message: z.string().trim().min(10, "Please add a few more details (10 characters or more)."),
   _honey: z.string().optional(),
 });
@@ -34,7 +33,7 @@ export function ContactForm() {
     formState: { errors },
   } = useForm<FormValues>({
     resolver: zodResolver(schema),
-    defaultValues: { service: serviceOptions[0], budget: budgetOptions[0], company: "", _honey: "" },
+    defaultValues: { service: serviceOptions[0], company: "", _honey: "" },
   });
 
   const onSubmit = async (values: FormValues) => {
@@ -125,18 +124,6 @@ export function ContactForm() {
                   ))}
                 </select>
               </div>
-            </div>
-            <div>
-              <label className="lbl" htmlFor="budget">
-                Project budget (optional)
-              </label>
-              <select className="fld" id="budget" {...register("budget")}>
-                {budgetOptions.map((o) => (
-                  <option key={o} value={o}>
-                    {o}
-                  </option>
-                ))}
-              </select>
             </div>
             <div>
               <label className="lbl" htmlFor="message">

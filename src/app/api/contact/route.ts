@@ -17,7 +17,6 @@ const schema = z.object({
   email: z.string().trim().email().max(200),
   company: z.string().trim().max(150).optional().default(""),
   service: z.string().trim().min(1).max(100),
-  budget: z.string().trim().max(60).optional().default(""),
   message: z.string().trim().min(10).max(5000),
   _honey: z.string().optional().default(""),
   startedAt: z.number().optional(),
@@ -70,7 +69,6 @@ export async function POST(req: Request) {
     ["Email", d.email],
     ["Company", d.company || "Not given"],
     ["Service", service],
-    ["Budget", d.budget || "Not given"],
     ["Sent", `${ist} IST (${when.toISOString()})`],
     ["From page", page],
     ...(place ? ([["Location (approx.)", place]] as [string, string][]) : []),
@@ -92,14 +90,14 @@ export async function POST(req: Request) {
   const html = `<!doctype html><html><body style="margin:0;background:#f4f6fb;font-family:Arial,Helvetica,sans-serif;color:#0b1220">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="padding:28px 12px"><tr><td align="center">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border-radius:16px;border:1px solid #e3e8f2">
-<tr><td style="padding:24px 28px 6px;font-size:20px;font-weight:800">Invicly<span style="color:#0A84FF">Tech</span></td></tr>
+<tr><td style="padding:24px 28px 6px;font-size:20px;font-weight:800">Invicly<span style="color:#4F8C73">Tech</span></td></tr>
 <tr><td style="padding:0 28px 18px;font-size:15px;color:#3b4660">New enquiry from the website contact form.</td></tr>
 <tr><td style="padding:0 28px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #e8edf5;border-radius:12px;border-collapse:separate;overflow:hidden">
 ${rows
   .map(
     ([k, v]) =>
       `<tr><td style="${td};width:150px;color:#5b6780;font-weight:bold;background:#f8faff">${esc(k)}</td><td style="${td}">${
-        k === "Email" ? `<a href="mailto:${esc(v)}" style="color:#0a6fe0">${esc(v)}</a>` : k === "From page" ? `<a href="${esc(v)}" style="color:#0a6fe0">${esc(v)}</a>` : esc(v)
+        k === "Email" ? `<a href="mailto:${esc(v)}" style="color:#315B4B">${esc(v)}</a>` : k === "From page" ? `<a href="${esc(v)}" style="color:#315B4B">${esc(v)}</a>` : esc(v)
       }</td></tr>`,
   )
   .join("\n")}

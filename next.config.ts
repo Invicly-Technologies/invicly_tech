@@ -21,9 +21,9 @@ const nextConfig: NextConfig = {
       "ai-machine-learning": "automation",
     };
     return [
-      ...Object.entries(oldServices).map(([from, to]) => ({ source: `/services/${from}`, destination: `/services/#${to}`, permanent: true })),
-      // any other old /services/<name> page (the current Services page has no sub-pages)
-      { source: "/services/:slug", destination: "/services/", permanent: true },
+      ...Object.entries(oldServices).map(([from, to]) => ({ source: `/services/${from}`, destination: `/services/${to}/`, permanent: true })),
+      // any other old /services/<name> page; the eight current service pages are excluded
+      { source: "/services/:slug((?!(?:web|mobile|desktop|cloud|servers|support|consulting|automation)/?$)[^/]+)", destination: "/services/", permanent: true },
       ...["invicly-cloud", "invicly-crm", "invicly-desk", "invicly-guard"].map((slug) => ({ source: `/products/${slug}`, destination: "/products/", permanent: true })),
       { source: "/careers", destination: "/contact/", permanent: true },
       { source: "/careers/:path*", destination: "/contact/", permanent: true },

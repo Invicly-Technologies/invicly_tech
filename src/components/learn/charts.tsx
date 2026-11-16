@@ -4,7 +4,7 @@ import { addDays, diffDays, fmtDate, fmtLong, weekStart, weekday, type ISODate }
 import { fmtHours } from "@/lib/learn/analytics";
 
 /* Validated palette (dark surface #080E1C): actual = brand blue, planned = amber. */
-const C_ACTUAL = "#0A84FF";
+const C_ACTUAL = "#4F8C73";
 const C_PLANNED = "#C97A10";
 const GRID = "var(--chart-grid)";
 const AXIS_TEXT = "var(--chart-axis)";

@@ -64,7 +64,7 @@ export function ProgressRing({ pct, size = 112, stroke = 10, label }: { pct: num
           cy={size / 2}
           r={r}
           fill="none"
-          stroke="#0A84FF"
+          stroke="#4F8C73"
           strokeWidth={stroke}
           strokeLinecap="round"
           strokeDasharray={c}

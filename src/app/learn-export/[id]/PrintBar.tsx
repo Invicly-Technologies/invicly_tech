@@ -15,7 +15,7 @@ export function PrintBar({ auto }: { auto: boolean }) {
         <button type="button" onClick={() => window.close()} className="inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-[#3a4660] hover:bg-[#f3f6fb]">
           <X size={15} aria-hidden /> Close
         </button>
-        <button type="button" onClick={() => window.print()} className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#0A84FF] px-4 text-sm font-bold text-white">
+        <button type="button" onClick={() => window.print()} className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#4F8C73] px-4 text-sm font-bold text-white">
           <Printer size={15} aria-hidden /> Save as PDF
         </button>
       </div>

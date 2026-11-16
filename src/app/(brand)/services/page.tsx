@@ -25,7 +25,7 @@ export default function ServicesPage() {
           itemListElement: services.map((sv, i) => ({
             "@type": "ListItem",
             position: i + 1,
-            item: { "@type": "Service", name: sv.title, description: sv.summary, provider: organizationRef, areaServed: "Worldwide", url: abs(`/services/#${sv.slug}`) },
+            item: { "@type": "Service", name: sv.title, description: sv.summary, provider: organizationRef, areaServed: "Worldwide", url: abs(`/services/${sv.slug}/`) },
           })),
         }}
       />
@@ -81,7 +81,11 @@ export default function ServicesPage() {
                 const s = bySlug[slug];
                 return (
                   <article key={slug} className="iv-reveal border-t border-iv-ink pt-8">
-                    <h3 id={s.slug} className="iv-h3 scroll-mt-28">{s.title}</h3>
+                    <h3 id={s.slug} className="iv-h3 scroll-mt-28">
+                      <Link href={`/services/${s.slug}/`} className="hover:text-iv-forest">
+                        {s.title} <Arrow />
+                      </Link>
+                    </h3>
                     <p className="mt-3 text-[16.5px] leading-relaxed text-iv-text2">{s.summary}</p>
                     <div className="mt-6 grid gap-6 sm:grid-cols-[1fr_auto]">
                       <ul className="space-y-2.5">

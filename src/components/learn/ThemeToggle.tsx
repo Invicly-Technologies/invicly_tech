@@ -47,7 +47,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
       aria-label={label}
       title={label}
       className={cn(
-        "relative grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-full border border-fg/15 text-fg transition-[border-color,box-shadow,transform] hover:-translate-y-0.5 hover:border-blue/70 hover:shadow-[0_10px_28px_-12px_rgba(10,132,255,.8)]",
+        "relative grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-full border border-fg/15 text-fg transition-[border-color,box-shadow,transform] hover:-translate-y-0.5 hover:border-blue/70 hover:shadow-[0_10px_28px_-12px_rgba(79,140,115,.8)]",
         className,
       )}
     >

@@ -5,7 +5,7 @@ import { services } from "@/data/services";
 import { products } from "@/data/products";
 
 const cols: { title: string; links: { href: string; label: string; external?: boolean }[] }[] = [
-  { title: "Services", links: services.map((s) => ({ href: `/services/#${s.slug}`, label: s.homeTitle })) },
+  { title: "Services", links: services.map((s) => ({ href: `/services/${s.slug}/`, label: s.homeTitle })) },
   { title: "Products", links: products.map((p) => ({ href: `/products/${p.slug}/`, label: p.name })) },
   {
     title: "Learn & Insights",
@@ -57,6 +57,14 @@ export function BrandFooter() {
       <div className="border-t border-iv-line">
         <div className="iv-wrap flex flex-col gap-3 py-6 text-[13px] text-iv-muted sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Invicly Technologies. All rights reserved.</p>
+          <ul className="flex gap-5">
+            <li>
+              <Link href="/privacy-policy/" className="hover:text-iv-ink">Privacy Policy</Link>
+            </li>
+            <li>
+              <Link href="/terms/" className="hover:text-iv-ink">Terms of Use</Link>
+            </li>
+          </ul>
           {social.length > 0 && (
             <ul className="flex gap-5">
               {social.map((s) => (

@@ -153,7 +153,7 @@ function TourRunner({ tour, onClose }: { tour: TourDef; onClose: () => void }) {
             left: rect.left - pad,
             width: rect.width + pad * 2,
             height: rect.height + pad * 2,
-            boxShadow: "0 0 0 9999px rgba(2,6,16,.62), 0 0 40px 6px rgba(10,132,255,.45)",
+            boxShadow: "0 0 0 9999px rgba(2,6,16,.62), 0 0 40px 6px rgba(79,140,115,.45)",
           }}
         />
       ) : (

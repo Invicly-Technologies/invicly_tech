@@ -14,9 +14,9 @@ Strategy: redesigned pages move from `src/app/(site)` into `src/app/(brand)` one
 | Design tokens + fonts + light/dark theme | Design system | Done (corporate scope) | tsc, screenshots in dark | Light theme re-check after toggle |
 | Header / mobile nav / footer | Corporate | Done | Desktop + 390px screenshots | Keyboard pass with screen reader |
 | Homepage (10 sections) | Corporate | Done | Desktop + mobile screenshots, tsc | Article thumbnails use old OG style |
-| Services, Products, 4 product pages, About, Contact | Corporate | Done | All return 200; screenshots; contact API test with budget field | Per-service detail pages (`/services/[slug]`) not built: need service-specific copy |
-| Contact budget field | Corporate | Done | API accepted and logged budget | Verify SMTP delivery in production |
-| Legal pages | Corporate | Blocked | — | Needs legal text |
-| Learn redesign | Learn | Not started | — | Must keep auth/plans/notes intact |
-| Blog redesign + OG images | Blog | Not started | — | — |
+| Services, Products, 4 product pages, About, Contact | Corporate | Done | All return 200; screenshots; contact API test with budget field | — |
+| Service detail pages `/services/<slug>/` | Corporate | Done | 200; old URLs redirect to them | Review copy in new-copy.md |
+| Privacy Policy, Terms, 404 | Corporate | Done | 200 / 404 | Legal review |
+| Learn: brand palette, fonts, buttons | Learn | Done (tokens) | Screenshots of landing, path, login | Layout-level redesign of dashboard/plans; signed-in flows untested |
+| Blog: brand palette and fonts | Blog | Done (tokens) | Screenshot of index | Article layout pass; share images still old style |
 | QA, a11y, SEO, deploy | All | Not started | — | — |

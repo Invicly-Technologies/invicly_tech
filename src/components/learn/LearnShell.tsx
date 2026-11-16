@@ -33,6 +33,8 @@ export function LearnShell({ children }: { children: React.ReactNode }) {
             <Link href="/learn/" className="hover:text-fg">Paths</Link>
             <Link href="/blog/" className="hover:text-fg">Blog</Link>
             <Link href="/contact/" className="hover:text-fg">Suggest a path</Link>
+            <Link href="/privacy-policy/" className="hover:text-fg">Privacy</Link>
+            <Link href="/terms/" className="hover:text-fg">Terms</Link>
             <Link href="/" className="hover:text-fg">invicly.com</Link>
           </div>
         </div>

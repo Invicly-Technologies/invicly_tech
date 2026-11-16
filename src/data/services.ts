@@ -101,5 +101,3 @@ export const serviceOptions = [
   "Something else",
 ];
 
-/** Optional budget ranges on the contact form. */
-export const budgetOptions = ["Not sure yet", "Under ₹1 lakh", "₹1–5 lakh", "₹5–15 lakh", "Over ₹15 lakh"];

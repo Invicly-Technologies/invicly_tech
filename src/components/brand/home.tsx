@@ -130,7 +130,7 @@ export function Capabilities() {
                 <ul className="space-y-3 md:col-span-4">
                   {items.map((s) => (
                     <li key={s.slug}>
-                      <Link href={`/services/#${s.slug}`} className="group flex items-baseline justify-between gap-4 border-b border-iv-line pb-3 hover:border-iv-ink">
+                      <Link href={`/services/${s.slug}/`} className="group flex items-baseline justify-between gap-4 border-b border-iv-line pb-3 hover:border-iv-ink">
                         <span>
                           <span className="font-semibold">{s.title}</span>
                           <span className="mt-1 block text-[14px] text-iv-text2">{s.short}</span>

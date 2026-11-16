@@ -7,7 +7,7 @@ import { fmtHours } from "@/lib/learn/analytics";
 import { cn } from "@/lib/cn";
 
 /** Decorative branch colors (identity only; all text stays in text tokens). */
-export const BRANCH = ["#0A84FF", "#BF5AF2", "#FF9F0A", "#30D158", "#FF375F", "#40C8E0", "#E5B800", "#5E5CE6", "#FF6B35", "#32ADE6"];
+export const BRANCH = ["#4F8C73", "#BF5AF2", "#FF9F0A", "#30D158", "#FF375F", "#40C8E0", "#E5B800", "#5E5CE6", "#FF6B35", "#32ADE6"];
 
 export type TopicStatus = "done" | "overdue" | "now";
 type Kind = "root" | "module" | "topic";
@@ -58,7 +58,7 @@ export function MindMap({ tree, rootTitle, rootMeta, mode = "view", statuses, to
   const { boxes, edges, bounds } = useMemo(() => {
     const size = (id: string, k: Kind) => sizes[id] ?? EST[k];
     const r = size("root", "root");
-    const boxes: Box[] = [{ id: "root", kind: "root", x: -r.w / 2, y: -r.h / 2, w: r.w, h: r.h, side: 1, color: "#0A84FF", mi: -1, ti: -1 }];
+    const boxes: Box[] = [{ id: "root", kind: "root", x: -r.w / 2, y: -r.h / 2, w: r.w, h: r.h, side: 1, color: "#4F8C73", mi: -1, ti: -1 }];
     const edges: Edge[] = [];
     const n = tree.modules.length;
     const split = Math.ceil(n / 2);
@@ -511,7 +511,7 @@ export function MindMap({ tree, rootTitle, rootMeta, mode = "view", statuses, to
                   key="root"
                   {...common}
                   className={cn(
-                    "absolute w-max max-w-[260px] cursor-pointer select-none rounded-2xl bg-blue-fill px-5 py-3 text-white shadow-[0_12px_40px_-12px_rgba(10,132,255,.7)]",
+                    "absolute w-max max-w-[260px] cursor-pointer select-none rounded-2xl bg-blue-fill px-5 py-3 text-white shadow-[0_12px_40px_-12px_rgba(79,140,115,.7)]",
                     isSel && "ring-4 ring-blue/40",
                   )}
                 >

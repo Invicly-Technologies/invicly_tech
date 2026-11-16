@@ -102,7 +102,7 @@ function TimerBar() {
       role="region"
       aria-label="Running timer"
       data-tour="timer-bar"
-      className="fixed inset-x-3 bottom-3 z-[80] flex items-center gap-3 rounded-2xl border border-blue/40 bg-card/95 p-2 pl-3 shadow-[0_18px_50px_-18px_rgba(10,132,255,.7)] backdrop-blur sm:inset-x-auto sm:right-5 sm:bottom-5 sm:max-w-md"
+      className="fixed inset-x-3 bottom-3 z-[80] flex items-center gap-3 rounded-2xl border border-blue/40 bg-card/95 p-2 pl-3 shadow-[0_18px_50px_-18px_rgba(79,140,115,.7)] backdrop-blur sm:inset-x-auto sm:right-5 sm:bottom-5 sm:max-w-md"
     >
       <span className="relative flex h-2.5 w-2.5 shrink-0" aria-hidden>
         <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#ff453a] opacity-60" />

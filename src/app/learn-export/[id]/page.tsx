@@ -37,7 +37,7 @@ export default async function ExportPage({ params, searchParams }: { params: Pro
       <PrintBar auto={print === "1"} />
       <article className="pdoc mx-auto max-w-[760px] px-6 py-10 print:p-0">
         <header className="border-b border-[#e3e8f2] pb-5">
-          <div className="text-xs font-semibold uppercase tracking-wider text-[#0a63c9]">Invicly Learn · {item ? "Topic notes" : "Plan notes"}</div>
+          <div className="text-xs font-semibold uppercase tracking-wider text-[#315B4B]">Invicly Learn · {item ? "Topic notes" : "Plan notes"}</div>
           <h1 className="mt-2 text-[30px] font-extrabold leading-tight">{item ? items[0].title : data.plan.title}</h1>
           <p className="mt-1 text-sm text-[#5f6c86]">
             {item ? `${data.plan.title} · ${items[0].module_title}` : `${items.length} topics`} · exported {new Date().toISOString().slice(0, 10)}
@@ -50,7 +50,7 @@ export default async function ExportPage({ params, searchParams }: { params: Pro
           const goal = i.topic_key ? goals.get(i.topic_key) : undefined;
           return (
             <section key={i.id} className="break-inside-avoid-page">
-              {showMod && <h2 className="mt-10 border-b-2 border-[#0A84FF] pb-1 text-xl font-extrabold">{i.module_title}</h2>}
+              {showMod && <h2 className="mt-10 border-b-2 border-[#4F8C73] pb-1 text-xl font-extrabold">{i.module_title}</h2>}
               {!item && <h3 className="mt-7 text-lg font-bold">{i.completed_on ? "✓ " : ""}{i.title}</h3>}
               <p className="mt-2 text-[13px] text-[#5f6c86]">
                 {i.completed_on ? `Done ${i.completed_on}` : "Not done"} · {i.tracked_minutes ? `${fmtHours(i.tracked_minutes / 60)} tracked of ` : "Estimate "}
@@ -79,7 +79,7 @@ export default async function ExportPage({ params, searchParams }: { params: Pro
                   <ul className="mt-1.5 list-disc space-y-0.5 pl-5 text-[14px]">
                     {topicLinks.map((l) => (
                       <li key={l.url}>
-                        <a href={l.url} className="text-[#0a63c9] underline">{l.label}</a> <span className="text-xs text-[#8a95ab]">{l.url}</span>
+                        <a href={l.url} className="text-[#315B4B] underline">{l.label}</a> <span className="text-xs text-[#8a95ab]">{l.url}</span>
                       </li>
                     ))}
                   </ul>
