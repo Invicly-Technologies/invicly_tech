@@ -203,6 +203,37 @@ export async function resetPassword(_: FormState, fd: FormData): Promise<FormSta
   redirect("/learn/dashboard/");
 }
 
+/* ---------------- Account ---------------- */
+
+export async function updateName(_: FormState, fd: FormData): Promise<FormState> {
+  const user = await requireUser("/learn/account/");
+  const parsed = z.string().trim().min(1, "Enter your name").max(80, "Keep your name under 80 characters").safeParse(fd.get("name") ?? "");
+  if (!parsed.success) return { error: parsed.error.issues[0]?.message };
+  const name = parsed.data;
+  if (name === user.name) return { ok: "Your name is already saved." };
+  await sql.query(`UPDATE users SET name = $2 WHERE id = $1`, [user.id, name]);
+  // The name lives in the session token too, so reissue it for the header and greeting.
+  await createSession({ ...user, name });
+  revalidatePath("/learn", "layout");
+  return { ok: "Name updated." };
+}
+
+export async function changePassword(_: FormState, fd: FormData): Promise<FormState> {
+  const user = await requireUser("/learn/account/");
+  const current = String(fd.get("current") ?? "");
+  const password = String(fd.get("password") ?? "");
+  const confirm = String(fd.get("confirm") ?? "");
+  if (!current) return { error: "Enter your current password" };
+  if (password.length < 8) return { error: "New password must be at least 8 characters" };
+  if (password.length > 200) return { error: "New password is too long" };
+  if (password !== confirm) return { error: "The new passwords do not match" };
+  if (password === current) return { error: "Choose a password different from your current one" };
+  const rows = (await sql.query(`SELECT password_hash FROM users WHERE id = $1`, [user.id])) as { password_hash: string }[];
+  if (!rows[0] || !(await bcrypt.compare(current, rows[0].password_hash))) return { error: "Your current password is incorrect" };
+  await sql.query(`UPDATE users SET password_hash = $2 WHERE id = $1`, [user.id, await bcrypt.hash(password, 10)]);
+  return { ok: "Password changed." };
+}
+
 export async function logout() {
   await destroySession();
   redirect("/learn/");

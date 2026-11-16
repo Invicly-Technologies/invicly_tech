@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { CircleHelp, Newspaper, LayoutDashboard, LogOut, Map, Menu, Plus, X } from "lucide-react";
+import { CircleHelp, Newspaper, LayoutDashboard, LogOut, Map, Menu, Plus, UserRound, X } from "lucide-react";
 import { LogoMark } from "@/components/ui/Logo";
 import { logout } from "@/app/learn/actions";
 import { ThemeToggle } from "@/components/learn/ThemeToggle";
@@ -78,12 +78,20 @@ export function LearnHeader() {
           <ThemeToggle />
           {user ? (
             <>
-              <span className="flex items-center gap-2 text-sm text-muted">
+              <Link
+                href="/learn/account/"
+                title="Account settings"
+                aria-current={pathname.startsWith("/learn/account") ? "page" : undefined}
+                className={cn(
+                  "flex min-h-10 items-center gap-2 rounded-full py-1 pl-1 pr-3 text-sm font-semibold transition-colors hover:bg-fg/10 hover:text-fg",
+                  pathname.startsWith("/learn/account") ? "bg-fg/10 text-fg" : "text-muted",
+                )}
+              >
                 <span className="grid h-8 w-8 place-items-center rounded-full bg-blue/20 font-bold text-blue-light" aria-hidden>
                   {user.name.slice(0, 1).toUpperCase()}
                 </span>
                 {user.name.split(" ")[0]}
-              </span>
+              </Link>
               <form action={logout} onSubmit={afterLogout}>
                 <button className="inline-flex min-h-10 items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-muted hover:text-fg" type="submit">
                   <LogOut size={15} aria-hidden /> Log out
@@ -127,11 +135,16 @@ export function LearnHeader() {
             </Link>
           ))}
           {user ? (
+            <>
+            <Link href="/learn/account/" onClick={() => setOpen(false)} className="flex min-h-12 items-center gap-3 rounded-xl px-3 font-semibold hover:bg-fg/5">
+              <UserRound size={18} aria-hidden /> Account
+            </Link>
             <form action={logout} onSubmit={afterLogout}>
               <button type="submit" className="flex min-h-12 w-full items-center gap-3 rounded-xl px-3 font-semibold text-muted hover:bg-fg/5">
                 <LogOut size={18} aria-hidden /> Log out ({user.name.split(" ")[0]})
               </button>
             </form>
+            </>
           ) : (
             <div className="mt-2 flex gap-3">
               <Link href="/learn/login/" onClick={() => setOpen(false)} className="btn btn-ghost btn-sm flex-1">
