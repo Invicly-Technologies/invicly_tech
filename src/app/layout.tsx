@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono, Manrope, Poppins } from "next/font/google";
+import { Inter, JetBrains_Mono, Manrope, Poppins } from "next/font/google";
 import "./globals.css";
 import { site } from "@/data/site";
 import { themeBootScript } from "@/lib/learn/theme";
@@ -8,7 +8,9 @@ import { SiteBackground } from "@/components/layout/SiteBackground";
 
 const poppins = Poppins({ subsets: ["latin"], weight: ["600", "700", "800"], variable: "--font-poppins", display: "swap" });
 const manrope = Manrope({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-manrope", display: "swap" });
-const jetbrains = JetBrains_Mono({ subsets: ["latin"], weight: ["500"], variable: "--font-jetbrains", display: "swap" });
+const manropeDisplay = Manrope({ subsets: ["latin"], weight: ["500", "600", "700", "800"], variable: "--font-manrope-display", display: "swap" });
+const inter = Inter({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-inter", display: "swap" });
+const jetbrains = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-jetbrains", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -87,7 +89,7 @@ const jsonLd = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     // suppressHydrationWarning: the boot script sets data-theme on <html> before React hydrates.
-    <html lang="en" data-theme="dark" suppressHydrationWarning className={`${poppins.variable} ${manrope.variable} ${jetbrains.variable}`}>
+    <html lang="en" data-theme="dark" suppressHydrationWarning className={`${poppins.variable} ${manrope.variable} ${manropeDisplay.variable} ${inter.variable} ${jetbrains.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
       </head>

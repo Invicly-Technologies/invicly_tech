@@ -7,7 +7,7 @@ import { BlueprintField } from "@/components/ui/BlueprintField";
  * the company pages (home, products, services, about, contact), the Learn landing page and the blog index
  * (plus the 404 page). Pages people read or work in (articles, roadmaps, sign-in, dashboard, plans) stay calm.
  */
-const SHOWCASE = new Set(["/", "/products", "/services", "/about", "/contact", "/learn", "/blog"]);
+const SHOWCASE = new Set(["/products", "/services", "/about", "/contact", "/learn", "/blog"]);
 
 export function SiteBackground({ always = false }: { always?: boolean }) {
   const path = (usePathname() ?? "/").replace(/\/+$/, "") || "/";

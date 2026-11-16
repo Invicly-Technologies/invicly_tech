@@ -1,0 +1,128 @@
+"use client";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { FullLogo } from "@/components/ui/Logo";
+import { brandNav } from "@/data/site";
+
+function isActive(pathname: string, href: string) {
+  if (href === "/") return pathname === "/";
+  return pathname.startsWith(href.replace(/\/$/, ""));
+}
+
+export function BrandHeader() {
+  const pathname = usePathname() ?? "/";
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => setOpen(false), [pathname]);
+
+  useEffect(() => {
+    if (!open) return;
+    document.body.style.overflow = "hidden";
+    panelRef.current?.querySelector<HTMLElement>("a")?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  return (
+    <header
+      className={`sticky top-0 z-50 border-b transition-colors duration-300 ${
+        scrolled || open ? "border-iv-line bg-iv-paper/95 backdrop-blur-sm" : "border-transparent bg-iv-paper"
+      }`}
+    >
+      <div className="iv-wrap flex h-[72px] items-center justify-between gap-6">
+        <Link href="/" aria-label="Invicly Technologies home" className="flex min-h-11 items-center">
+          <FullLogo height={30} tone="onLight" />
+        </Link>
+
+        <nav aria-label="Main" className="hidden lg:block">
+          <ul className="flex items-center gap-1">
+            {brandNav.map((n) => {
+              const active = isActive(pathname, n.href);
+              return (
+                <li key={n.href}>
+                  <Link
+                    href={n.href}
+                    aria-current={active ? "page" : undefined}
+                    className={`relative inline-flex min-h-11 items-center px-3 text-[14.5px] font-medium transition-colors ${
+                      active ? "text-iv-ink" : "text-iv-text2 hover:text-iv-ink"
+                    }`}
+                  >
+                    {n.label}
+                    {active && <span aria-hidden="true" className="absolute inset-x-3 bottom-2 h-px bg-iv-forest" />}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+
+        <div className="flex items-center gap-2">
+          <Link href="/contact/" className="iv-btn iv-btn-primary hidden !min-h-11 sm:inline-flex">
+            Start a project
+          </Link>
+          <button
+            ref={toggleRef}
+            type="button"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-iv-line lg:hidden"
+            aria-expanded={open}
+            aria-controls="brand-mobile-nav"
+            aria-label={open ? "Close menu" : "Open menu"}
+            onClick={() => setOpen((v) => !v)}
+          >
+            <span aria-hidden="true" className="relative block h-3 w-5">
+              <span className={`absolute left-0 h-[1.5px] w-5 bg-iv-ink transition-transform ${open ? "top-1.5 rotate-45" : "top-0"}`} />
+              <span className={`absolute left-0 h-[1.5px] w-5 bg-iv-ink transition-transform ${open ? "top-1.5 -rotate-45" : "top-3"}`} />
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <div
+        id="brand-mobile-nav"
+        ref={panelRef}
+        hidden={!open}
+        className="fixed inset-x-0 bottom-0 top-[72px] overflow-y-auto border-t border-iv-line bg-iv-paper lg:hidden"
+      >
+        <nav aria-label="Mobile" className="iv-wrap py-6">
+          <ul>
+            {brandNav.map((n) => (
+              <li key={n.href} className="border-b border-iv-line">
+                <Link
+                  href={n.href}
+                  aria-current={isActive(pathname, n.href) ? "page" : undefined}
+                  className="flex min-h-14 items-center justify-between font-[family-name:var(--font-iv-display)] text-2xl font-semibold"
+                >
+                  {n.label}
+                  <span aria-hidden="true" className="text-iv-muted">→</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <Link href="/contact/" className="iv-btn iv-btn-primary mt-8 w-full justify-center">
+            Start a project
+          </Link>
+        </nav>
+      </div>
+    </header>
+  );
+}

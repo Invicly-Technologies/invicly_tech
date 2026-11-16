@@ -190,12 +190,12 @@ export const products: Product[] = [
     platforms: ["Android"],
     platformLabel: "Android",
     pills: ["Android", "Offline", "Early preview"],
-    url: "https://unreel.invicly.com/",
+    url: "https://unreel-beta.vercel.app/",
     linkLabel: "Open Unreel",
     status: "Free · Early preview",
     accent: "#A3E635",
     googlePlaySoon: true,
-    primaryCta: { label: "Open Unreel", href: "https://unreel.invicly.com/" },
+    primaryCta: { label: "Open Unreel", href: "https://unreel-beta.vercel.app/" },
     highlight: {
       eyebrow: "MEET SPROUT",
       title: "A plant that keeps count.",
@@ -218,9 +218,9 @@ export const products: Product[] = [
     platformsSection: {
       eyebrow: "PLATFORM",
       title: "Built for Android.",
-      items: [{ name: "Android", body: "Early preview. Google Play listing coming soon.", href: "https://unreel.invicly.com/", cta: "Get it", soon: true }],
+      items: [{ name: "Android", body: "Early preview. Google Play listing coming soon.", href: "https://unreel-beta.vercel.app/", cta: "Get it", soon: true }],
     },
-    cta: { title: "Scroll less. Keep Sprout alive.", body: "Free early preview. No account needed.", label: "Open Unreel", href: "https://unreel.invicly.com/" },
+    cta: { title: "Scroll less. Keep Sprout alive.", body: "Free early preview. No account needed.", label: "Open Unreel", href: "https://unreel-beta.vercel.app/" },
   },
 ];
 

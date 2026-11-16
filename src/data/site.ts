@@ -60,3 +60,45 @@ export const marquee = [
   "SUPPORT",
   "CONSULTING",
 ];
+
+/** Navigation for the redesigned (brand) pages. */
+export const brandNav = [
+  { href: "/", label: "Home" },
+  { href: "/services/", label: "Services" },
+  { href: "/products/", label: "Products" },
+  { href: "/learn/", label: "Learn" },
+  { href: "/blog/", label: "Insights" },
+  { href: "/about/", label: "About" },
+  { href: "/contact/", label: "Contact" },
+];
+
+/**
+ * The eight services grouped into four capability areas (redesign).
+ * `services` lists slugs from src/data/services.ts.
+ */
+export const capabilityGroups = [
+  {
+    key: "digital",
+    name: "Digital Experiences",
+    body: "Websites, web apps and Android apps that load fast, work offline where it matters and are pleasant to use every day.",
+    services: ["web", "mobile"],
+  },
+  {
+    key: "engineering",
+    name: "Software Engineering",
+    body: "Desktop software for Windows and Linux, and the ongoing engineering that keeps shipped software healthy.",
+    services: ["desktop", "support"],
+  },
+  {
+    key: "cloud",
+    name: "Cloud & Infrastructure",
+    body: "Cloud accounts and Linux servers set up properly: secured, monitored, backed up and with costs you can predict.",
+    services: ["cloud", "servers"],
+  },
+  {
+    key: "automation",
+    name: "Technology & Automation",
+    body: "Connect the tools you already use, remove repetitive work and get straight technical advice before you spend.",
+    services: ["automation", "consulting"],
+  },
+] as const;

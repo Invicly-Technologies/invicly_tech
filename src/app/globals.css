@@ -25,6 +25,18 @@
   --font-display: var(--font-poppins), system-ui, sans-serif;
   --font-sans: var(--font-manrope), system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  /* Invicly brand system (docs/redesign/design-system.md). Used by the redesigned pages under .ivx */
+  --color-iv-ink: #171717;
+  --color-iv-forest: #315B4B;
+  --color-iv-deep: #234536;
+  --color-iv-paper: #F7F7F4;
+  --color-iv-stone: #ECECE7;
+  --color-iv-text2: #4A4B47;
+  --color-iv-muted: #6B6C67;
+  --color-iv-line: #DDDDD6;
+  --color-iv-line-strong: #BDBDB5;
+  --font-iv-display: var(--font-manrope-display), system-ui, sans-serif;
+  --font-iv-sans: var(--font-inter), system-ui, sans-serif;
 }
 
 :root { color-scheme: dark; }
@@ -355,3 +367,51 @@ a.surface:hover { border-color: color-mix(in oklab, var(--color-blue) 55%, trans
 /* Brand logo: show the tone that matches the current theme (see components/ui/Logo.tsx). */
 html[data-theme="light"] .logo-on-dark,
 html:not([data-theme="light"]) .logo-on-light { display: none; }
+
+/* ---------- Invicly brand system (redesign). Scoped to .ivx so Learn and Blog are untouched. ---------- */
+html:has(.ivx) { background: var(--color-iv-paper); color-scheme: light; }
+.ivx {
+  /* Semantic tokens */
+  --brand-primary: var(--color-iv-forest);
+  --brand-hover: var(--color-iv-deep);
+  --brand-strong: var(--color-iv-deep);
+  --text-primary: var(--color-iv-ink);
+  --text-secondary: var(--color-iv-text2);
+  --text-muted: var(--color-iv-muted);
+  --surface-primary: var(--color-iv-paper);
+  --surface-secondary: var(--color-iv-stone);
+  --surface-dark: var(--color-iv-ink);
+  --border-subtle: var(--color-iv-line);
+  --border-strong: var(--color-iv-line-strong);
+  --state-success: #2F6B4F; --state-warning: #8A5A12; --state-error: #A3362B; --state-info: #2D5B86;
+  background: var(--surface-primary);
+  color: var(--text-primary);
+  font-family: var(--font-iv-sans);
+  font-feature-settings: "cv11", "ss01";
+  min-height: 100vh;
+}
+.ivx h1, .ivx h2, .ivx h3, .ivx h4 { font-family: var(--font-iv-display); letter-spacing: -0.02em; color: inherit; }
+.ivx ::selection { background: rgba(49, 91, 75, 0.22); color: var(--text-primary); }
+.ivx :focus-visible { outline: 2px solid var(--brand-primary); outline-offset: 3px; }
+.ivx .iv-wrap { max-width: 1280px; margin: 0 auto; padding-inline: 16px; }
+@media (min-width: 768px) { .ivx .iv-wrap { padding-inline: 32px; } }
+@media (min-width: 1280px) { .ivx .iv-wrap { padding-inline: 48px; } }
+.ivx .iv-section { padding-block: clamp(56px, 9vw, 136px); }
+.ivx .iv-display { font-size: clamp(2.6rem, 6.2vw, 5rem); line-height: 1.02; font-weight: 700; letter-spacing: -0.035em; }
+.ivx .iv-h2 { font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.06; font-weight: 700; letter-spacing: -0.03em; }
+.ivx .iv-h3 { font-size: clamp(1.375rem, 2vw, 1.75rem); line-height: 1.15; font-weight: 700; }
+.ivx .iv-lead { font-size: clamp(1.0625rem, 1.4vw, 1.25rem); line-height: 1.6; color: var(--text-secondary); }
+.ivx .iv-label { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+.ivx .iv-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 6px; font-weight: 600; font-size: 15px; transition: background-color .2s, color .2s, border-color .2s; }
+.ivx .iv-btn-primary { background: var(--surface-dark); color: #fff; }
+.ivx .iv-btn-primary:hover { background: var(--brand-primary); }
+.ivx .iv-btn-secondary { border: 1px solid var(--border-strong); color: var(--text-primary); background: transparent; }
+.ivx .iv-btn-secondary:hover { border-color: var(--text-primary); }
+.ivx .iv-btn-onDark { background: #fff; color: var(--text-primary); }
+.ivx .iv-btn-onDark:hover { background: var(--color-iv-stone); }
+.ivx .iv-link { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--text-primary); text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 5px; transition: text-decoration-color .2s, color .2s; }
+.ivx .iv-link:hover { text-decoration-color: var(--brand-primary); color: var(--brand-primary); }
+.ivx .iv-arrow { transition: transform .2s; }
+.ivx a:hover .iv-arrow { transform: translateX(3px); }
+.ivx .iv-shot { border: 1px solid var(--border-subtle); border-radius: 10px; overflow: hidden; background: #fff; box-shadow: 0 1px 2px rgba(23,23,23,.04), 0 24px 48px -32px rgba(23,23,23,.28); }
+@media (prefers-reduced-motion: reduce) { .ivx *, .ivx *::before, .ivx *::after { transition: none !important; animation: none !important; } }
