@@ -31,7 +31,7 @@ export default async function AdminPage() {
       </div>
 
       {dbError ? (
-        <p role="alert" className="mt-8 rounded-md border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm">
+        <p role="alert" className="iv-alert mt-8 rounded-md border px-4 py-3 text-sm">
           Could not reach the database, so visibility cannot be changed right now. {dbError}
         </p>
       ) : (
@@ -44,7 +44,7 @@ export default async function AdminPage() {
                   <p className="flex items-center gap-2.5 font-semibold">
                     <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full" style={{ background: p.accent }} />
                     {p.name}
-                    <span className={`rounded px-2 py-0.5 font-mono text-[11px] uppercase tracking-wider ${shown ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400" : "bg-iv-ink/10 text-iv-muted"}`}>
+                    <span className={`rounded px-2 py-0.5 font-mono text-[11px] uppercase tracking-wider ${shown ? "bg-iv-forest/15 text-iv-forest" : "bg-iv-ink/10 text-iv-muted"}`}>
                       {shown ? "Shown" : "Hidden"}
                     </span>
                   </p>
