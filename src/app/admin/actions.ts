@@ -7,6 +7,7 @@ import { adminConfigured, checkCredentials, createAdminSession, destroyAdminSess
 import { VISIBILITY_TAG, writeVisibility } from "@/lib/product-visibility";
 import { getPost, postHref } from "@/data/learn/blog";
 import { deleteUser, getUser } from "@/lib/admin-data";
+import { AUDIENCES, logBroadcast, mailReady, recipients, sendOne, sendToAll, type Audience } from "@/lib/admin-mail";
 import { saveSeoOverride, SEO_TAG, splitKeywords } from "@/lib/seo-overrides";
 
 export type LoginState = { error: string } | undefined;
@@ -103,4 +104,34 @@ export async function deleteUserAction(_prev: DeleteState, form: FormData): Prom
   }
   revalidatePath("/admin", "layout");
   redirect(`/admin/users/?deleted=${encodeURIComponent(email ?? "")}`);
+}
+
+export type EmailState = { ok?: string; error?: string } | undefined;
+
+/** "test" sends the message to the admin only; "all" sends it to every chosen user, one email each. */
+export async function sendEmailAction(_prev: EmailState, form: FormData): Promise<EmailState> {
+  const admin = await requireAdmin();
+  const subject = String(form.get("subject") ?? "").replace(/\s+/g, " ").trim().slice(0, 150);
+  const body = String(form.get("body") ?? "").replace(/\r\n/g, "\n").trim().slice(0, 10000);
+  const audience = (String(form.get("audience")) in AUDIENCES ? String(form.get("audience")) : "real") as Audience;
+  if (subject.length < 3) return { error: "Write a subject." };
+  if (body.length < 10) return { error: "Write a message." };
+  if (!mailReady) return { error: "Email is not set up on this server (SMTP_HOST, SMTP_USER, SMTP_PASS)." };
+  try {
+    if (form.get("mode") === "test") {
+      await sendOne(admin, "", subject, body);
+      return { ok: `Test sent to ${admin}. Check it, then send to everyone.` };
+    }
+    if (form.get("checked") !== "on") return { error: "Send yourself a test first and tick the box to confirm you checked it." };
+    const list = await recipients(audience);
+    if (!list.length) return { error: "No users to send to." };
+    const failed = await sendToAll(list, subject, body);
+    await logBroadcast(subject, audience, list.length - failed.length, failed.length, admin);
+    revalidatePath("/admin/email/");
+    return failed.length
+      ? { error: `Sent to ${list.length - failed.length} of ${list.length}. Failed: ${failed.join(", ")}` }
+      : { ok: `Sent to ${list.length} ${list.length === 1 ? "person" : "people"}.` };
+  } catch (err) {
+    return { error: `Could not send: ${err instanceof Error ? err.message : String(err)}` };
+  }
 }
