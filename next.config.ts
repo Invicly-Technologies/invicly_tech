@@ -3,6 +3,8 @@ import type { NextConfig } from "next";
 // The marketing pages are still statically prerendered at build time.
 // `output: "export"` was removed so /learn can use server actions, auth cookies and the database.
 const nextConfig: NextConfig = {
+  // Self-contained server bundle for the Docker image (Cloud Run). See Dockerfile.
+  output: "standalone",
   trailingSlash: true,
   // Always render <title>/<meta> inside <head> (no streamed metadata), so every crawler and link-preview bot sees it.
   htmlLimitedBots: /.*/,

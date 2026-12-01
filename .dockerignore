@@ -1,0 +1,7 @@
+# Only the build output is copied into the image (see Dockerfile).
+*
+!.next/standalone
+!.next/static
+!public
+.next/standalone/.env*
+.next/standalone/**/.env*
