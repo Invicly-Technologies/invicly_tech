@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getVisibleProducts, listNames } from "@/lib/product-visibility";
 import Link from "next/link";
 import { site } from "@/data/site";
 import { siteOg } from "@/lib/seo";
@@ -13,7 +14,8 @@ export const metadata: Metadata = {
 
 const mail = <a href={`mailto:${site.email}`}>{site.email}</a>;
 
-export default function TermsPage() {
+export default async function TermsPage() {
+  const own = listNames(await getVisibleProducts());
   return (
     <LegalPage
       title="Terms of Use"
@@ -21,7 +23,7 @@ export default function TermsPage() {
       intro={
         <p>
           These terms apply to invicly.com, including Invicly Learn and the blog, run by Invicly Technologies. By using the website you agree to them. Our
-          products (Flow, Spendly, Kivo and Unreel) and any client project we deliver are covered by their own terms or agreements.
+          products{own ? ` (${own})` : ""} and any client project we deliver are covered by their own terms or agreements.
         </p>
       }
       sections={[

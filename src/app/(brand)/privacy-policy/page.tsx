@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getVisibleProducts, listNames } from "@/lib/product-visibility";
 import { site } from "@/data/site";
 import { siteOg } from "@/lib/seo";
 import { LegalPage } from "@/components/brand/LegalPage";
@@ -12,14 +13,15 @@ export const metadata: Metadata = {
 
 const mail = <a href={`mailto:${site.email}`}>{site.email}</a>;
 
-export default function PrivacyPage() {
+export default async function PrivacyPage() {
+  const own = listNames(await getVisibleProducts());
   return (
     <LegalPage
       title="Privacy Policy"
       updated="16 November 2026"
       intro={
         <p>
-          This policy covers invicly.com, including Invicly Learn and the blog. Our products (Flow, Spendly, Kivo and Unreel) run on their own websites and
+          This policy covers invicly.com, including Invicly Learn and the blog. Our products{own ? ` (${own})` : ""} run on their own websites and
           have their own privacy policies. We collect as little as we can, we do not sell personal information, and we do not use advertising or analytics
           trackers on this website.
         </p>

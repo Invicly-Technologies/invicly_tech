@@ -27,8 +27,6 @@ const nextConfig: NextConfig = {
       ...["invicly-cloud", "invicly-crm", "invicly-desk", "invicly-guard"].map((slug) => ({ source: `/products/${slug}`, destination: "/products/", permanent: true })),
       { source: "/careers", destination: "/contact/", permanent: true },
       { source: "/careers/:path*", destination: "/contact/", permanent: true },
-      { source: "/admin", destination: "/", permanent: true },
-      { source: "/admin/:path*", destination: "/", permanent: true },
     ];
   },
 };

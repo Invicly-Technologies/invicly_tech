@@ -1,18 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { products } from "@/data/products";
 import { siteOg, JsonLd, abs } from "@/lib/seo";
 import { PageHero, CtaBand, Arrow } from "@/components/brand/ui";
 import { ProductFrame } from "@/components/brand/ProductFrame";
+import { getVisibleProducts, listNames } from "@/lib/product-visibility";
 
-export const metadata: Metadata = {
-  title: "Products",
-  description: "Flow, Spendly, Kivo and Unreel: independent products built and run by Invicly Technologies.",
-  alternates: { canonical: "/products/" },
-  openGraph: siteOg("/products/"),
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const products = await getVisibleProducts();
+  return {
+    title: "Products",
+    description: `${products.length ? `${listNames(products)}: i` : "I"}ndependent products built and run by Invicly Technologies.`,
+    alternates: { canonical: "/products/" },
+    openGraph: siteOg("/products/"),
+  };
+}
 
-export default function ProductsPage() {
+export default async function ProductsPage() {
+  const products = await getVisibleProducts();
   return (
     <>
       <JsonLd

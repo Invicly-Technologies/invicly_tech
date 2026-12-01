@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getVisibleProducts, listNames } from "@/lib/product-visibility";
 import Link from "next/link";
 import { engagements, services } from "@/data/services";
 import { capabilityGroups, process, site } from "@/data/site";
@@ -15,7 +16,8 @@ export const metadata: Metadata = {
 const bySlug = Object.fromEntries(services.map((s) => [s.slug, s]));
 const allTags = [...new Set(services.flatMap((s) => s.tags))];
 
-export default function ServicesPage() {
+export default async function ServicesPage() {
+  const own = listNames(await getVisibleProducts());
   return (
     <>
       <JsonLd
@@ -60,7 +62,7 @@ export default function ServicesPage() {
         <div className="iv-wrap grid gap-10 lg:grid-cols-12">
           <h2 className="iv-h2 lg:col-span-5">We build software the way we build our own products.</h2>
           <div className="iv-lead space-y-5 lg:col-span-6 lg:col-start-7">
-            <p>We run Flow, Spendly, Kivo and Unreel ourselves, so we know what it takes to keep software working after launch: updates, monitoring, backups and real support.</p>
+            <p>We run {own || "our own products"} ourselves, so we know what it takes to keep software working after launch: updates, monitoring, backups and real support.</p>
             <p>Client work gets the same treatment. A clear scope before we start, working software early and often, and the same team looking after it once it ships.</p>
           </div>
         </div>

@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { process, values } from "@/data/site";
-import { products } from "@/data/products";
+import type { ProductSlug } from "@/data/products";
 import { siteOg } from "@/lib/seo";
 import { PageHero, CtaBand, Arrow } from "@/components/brand/ui";
+import { getVisibleProducts, listNames } from "@/lib/product-visibility";
+
+const jobs: Record<ProductSlug, string> = { flow: "task management", spendly: "personal finance", kivo: "time tracking", unreel: "digital wellbeing" };
 
 export const metadata: Metadata = {
   title: "About",
@@ -12,14 +15,16 @@ export const metadata: Metadata = {
   openGraph: siteOg("/about/"),
 };
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const products = await getVisibleProducts();
+  const jobList = listNames(products.map((p) => ({ name: jobs[p.slug] })));
   return (
     <>
       <PageHero
         label="About Invicly"
         title="We build what we would"
         accent="want to use."
-        lead="Invicly Technologies is a product-led software company. We make our own software, Flow, Spendly, Kivo and Unreel, and we use the same skills to build websites, apps and cloud setups for businesses."
+        lead={`Invicly Technologies is a product-led software company. We make our own software${products.length ? `, ${listNames(products)},` : ""} and we use the same skills to build websites, apps and cloud setups for businesses.`}
       />
 
       {/* Two halves of the company */}
@@ -31,7 +36,7 @@ export default function AboutPage() {
               <p className="iv-label">A — Our products</p>
               <h3 className="iv-h3 mt-4">Software for everyday use</h3>
               <p className="mt-3 max-w-[48ch] text-[15.5px] leading-relaxed text-iv-text2">
-                Task management, personal finance, time tracking and digital wellbeing. Each product does one job well.
+                {jobList ? `${jobList.charAt(0).toUpperCase()}${jobList.slice(1)}. ` : ""}Each product does one job well.
               </p>
               <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
                 {products.map((p) => (

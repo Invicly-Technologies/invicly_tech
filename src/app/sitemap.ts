@@ -1,13 +1,15 @@
 import type { MetadataRoute } from "next";
-import { products } from "@/data/products";
+import { getVisibleProducts } from "@/lib/product-visibility";
 import { services } from "@/data/services";
 import { site } from "@/data/site";
 import { paths } from "@/data/learn/paths";
 import { posts, postHref, seriesHref, BLOG_MODIFIED } from "@/data/learn/blog";
 
-export const dynamic = "force-static";
+// Rebuilt hourly so products hidden on /admin drop out.
+export const revalidate = 3600;
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const products = await getVisibleProducts();
   // A stable date (not the build time): Google ignores lastmod values that change on every deploy.
   const lastModified = new Date(`${BLOG_MODIFIED}T00:00:00Z`);
   const entry = (path: string, priority: number, changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"] = "monthly", images?: string[]) => ({

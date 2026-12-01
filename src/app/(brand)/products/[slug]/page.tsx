@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProduct, products } from "@/data/products";
+import { getVisibleProducts } from "@/lib/product-visibility";
 import { JsonLd, abs, breadcrumbLd, organizationRef, siteOg } from "@/lib/seo";
 import { Breadcrumb, CtaBand, SectionHead, Arrow } from "@/components/brand/ui";
 import { ProductFrame } from "@/components/brand/ProductFrame";
@@ -15,7 +16,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { slug } = await params;
-  const p = getProduct(slug);
+  const p = (await getVisibleProducts()).find((v) => v.slug === slug);
   if (!p) return {};
   return {
     title: `${p.name}: ${p.tagline}`,
@@ -27,9 +28,11 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 
 export default async function ProductPage({ params }: { params: Promise<Params> }) {
   const { slug } = await params;
-  const p = getProduct(slug);
-  if (!p) notFound();
-  const others = products.filter((o) => o.slug !== p.slug);
+  const visible = await getVisibleProducts();
+  const p = visible.find((v) => v.slug === slug);
+  // Hidden products (switched off on /admin) answer 404 like unknown ones.
+  if (!p || !getProduct(slug)) notFound();
+  const others = visible.filter((o) => o.slug !== p.slug);
 
   return (
     <>

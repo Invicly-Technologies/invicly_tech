@@ -3,7 +3,7 @@ export const site = {
   shortName: "Invicly",
   tagline: "Think. Build. Invicly.",
   description:
-    "Invicly Tech is a product and services company. We build Flow, Spendly, Kivo and Unreel, and we build websites, apps and cloud setups for businesses.",
+    "Invicly Tech is a product and services company. We build our own software products, and we build websites, apps and cloud setups for businesses.",
   url: "https://www.invicly.com",
   email: "inviclytech@gmail.com",
   replyTime: "Within one business day",

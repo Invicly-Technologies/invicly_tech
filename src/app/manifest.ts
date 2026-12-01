@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Invicly Tech",
     short_name: "Invicly",
-    description: "Invicly Tech builds Flow, Spendly, Kivo and Unreel, and runs Invicly Learn: free learning paths with a study tracker.",
+    description: "Invicly Tech builds its own software products, and runs Invicly Learn: free learning paths with a study tracker.",
     start_url: "/",
     display: "standalone",
     background_color: "#000000",

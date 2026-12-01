@@ -4,6 +4,9 @@ import { capabilityGroups, process, site } from "@/data/site";
 import { services } from "@/data/services";
 import { products, type ProductSlug } from "@/data/products";
 import { shots } from "@/data/productShots";
+import { countWord, getVisibleProducts, listNames } from "@/lib/product-visibility";
+
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 import { posts, postHref, BLOG_PUBLISHED } from "@/data/learn/blog";
 
 const P = Object.fromEntries(products.map((p) => [p.slug, p])) as Record<ProductSlug, (typeof products)[number]>;
@@ -66,7 +69,8 @@ export function Hero() {
 }
 
 /* 3 — Company introduction */
-export function Intro() {
+export async function Intro() {
+  const visible = await getVisibleProducts();
   return (
     <section className="iv-section">
       <div className="iv-wrap grid gap-12 lg:grid-cols-12">
@@ -93,7 +97,7 @@ export function Intro() {
               <dd className="mt-3">
                 <p className="font-[family-name:var(--font-iv-display)] text-xl font-semibold">Independent digital products</p>
                 <p className="mt-2 text-[15px] leading-relaxed text-iv-text2">
-                  Flow, Spendly, Kivo and Unreel. Products we use, maintain and improve ourselves, release after release.
+                  {visible.length > 0 ? `${listNames(visible)}. ` : ""}Products we use, maintain and improve ourselves, release after release.
                 </p>
               </dd>
             </div>
@@ -197,19 +201,26 @@ function ProductName({ slug, dark = false }: { slug: ProductSlug; dark?: boolean
 }
 
 /* 5 — Product showcase: each product gets its own composition */
-export function Products() {
+export async function Products() {
+  const visible = await getVisibleProducts();
+  if (visible.length === 0) return null;
+  const show = new Set(visible.map((p) => p.slug));
+  const n = visible.length;
   return (
     <section id="work" className="scroll-mt-20" aria-labelledby="work-h">
       <div className="iv-wrap iv-section !pb-12">
         <div className="grid gap-6 lg:grid-cols-12">
-          <h2 id="work-h" className="iv-h2 lg:col-span-6">Products we build and run ourselves.</h2>
+          <h2 id="work-h" className="iv-h2 lg:col-span-6">{n === 1 ? "A product we build and run ourselves." : "Products we build and run ourselves."}</h2>
           <p className="iv-lead lg:col-span-5 lg:col-start-8 lg:self-end">
-            Four independent products, each with its own audience, brand and release cycle. They keep our engineering honest.
+            {n === 1
+              ? "An independent product with its own audience, brand and release cycle. It keeps our engineering honest."
+              : `${cap(countWord(n))} independent products, each with its own audience, brand and release cycle. They keep our engineering honest.`}
           </p>
         </div>
       </div>
 
       {/* Flow — wide, dark, screenshot-led */}
+      {show.has("flow") && (
       <article className="bg-iv-night text-white" aria-labelledby="p-flow">
         <div className="iv-wrap grid gap-12 py-16 md:py-24 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-4">
@@ -224,9 +235,12 @@ export function Products() {
           </figure>
         </div>
       </article>
+      )}
 
       {/* Spendly and Kivo — paired, offset */}
+      {(show.has("spendly") || show.has("kivo")) && (
       <div className="iv-wrap grid gap-16 py-16 md:py-24 lg:grid-cols-12 lg:gap-8">
+        {show.has("spendly") && (
         <article className="iv-reveal iv-zoom lg:col-span-6" aria-labelledby="p-spendly">
           <div className="flex justify-center rounded-[10px] border border-iv-line bg-[#F5F7F9] px-8 py-10 md:px-16">
             <Image src={shots.spendly.src} alt={shots.spendly.alt} width={shots.spendly.w} height={shots.spendly.h} sizes="(min-width:1024px) 420px, 80vw" className="h-auto w-full max-w-[380px]" />
@@ -239,7 +253,9 @@ export function Products() {
             <ProductLinks slug="spendly" />
           </div>
         </article>
-        <article className="iv-reveal iv-zoom lg:col-span-6 lg:mt-40" aria-labelledby="p-kivo">
+        )}
+        {show.has("kivo") && (
+        <article className={`iv-reveal iv-zoom lg:col-span-6 ${show.has("spendly") ? "lg:mt-40" : ""}`} aria-labelledby="p-kivo">
           <div className="rounded-[10px] border border-iv-line bg-white p-6 md:p-10">
             <Image src={shots.kivo.src} alt={shots.kivo.alt} width={shots.kivo.w} height={shots.kivo.h} sizes="(min-width:1024px) 520px, 90vw" className="h-auto w-full" />
           </div>
@@ -251,9 +267,12 @@ export function Products() {
             <ProductLinks slug="kivo" />
           </div>
         </article>
+        )}
       </div>
+      )}
 
       {/* Unreel — phone-led, text first */}
+      {show.has("unreel") && (
       <article className="iv-reveal border-y border-iv-line bg-iv-stone" aria-labelledby="p-unreel">
         <div className="iv-wrap grid gap-12 py-16 md:grid-cols-12 md:items-center md:py-20">
           <div className="md:col-span-6 lg:col-span-5">
@@ -268,6 +287,7 @@ export function Products() {
           </figure>
         </div>
       </article>
+      )}
     </section>
   );
 }
@@ -301,9 +321,15 @@ export function Approach() {
 }
 
 /* 7 — Why Invicly: each point is backed by something checkable */
-export function Why() {
+export async function Why() {
+  const visible = await getVisibleProducts();
+  const n = visible.length;
   const items = [
-    { t: "Product-minded engineering", b: "We ship and maintain four products of our own, so we build client work the way we build for ourselves.", e: "Flow · Spendly · Kivo · Unreel" },
+    {
+      t: "Product-minded engineering",
+      b: `We ship and maintain ${n === 1 ? "a product" : n === 0 ? "products" : `${countWord(n)} products`} of our own, so we build client work the way we build for ourselves.`,
+      e: n > 0 ? visible.map((p) => p.name).join(" · ") : "Our own products",
+    },
     { t: "Direct communication", b: "You talk to the engineers doing the work, not an account manager.", e: `Replies ${site.replyTime.toLowerCase()}` },
     { t: "Technical ownership", b: "You get a clear scope, timeline and price before work starts, and one team owns it from build to support.", e: "Fixed project · retainer · hours" },
     { t: "Practical solutions", b: "Straight advice on what to build, what to buy and what to skip.", e: "IT consulting" },

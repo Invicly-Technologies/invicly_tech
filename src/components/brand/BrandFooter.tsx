@@ -2,11 +2,12 @@ import Link from "next/link";
 import { FullLogo } from "@/components/ui/Logo";
 import { site, socials } from "@/data/site";
 import { services } from "@/data/services";
-import { products } from "@/data/products";
+import { getVisibleProducts } from "@/lib/product-visibility";
 
-const cols: { title: string; links: { href: string; label: string; external?: boolean }[] }[] = [
+type Col = { title: string; links: { href: string; label: string; external?: boolean }[] };
+
+const staticCols: Col[] = [
   { title: "Services", links: services.map((s) => ({ href: `/services/${s.slug}/`, label: s.homeTitle })) },
-  { title: "Products", links: products.map((p) => ({ href: `/products/${p.slug}/`, label: p.name })) },
   {
     title: "Learn & Insights",
     links: [
@@ -25,7 +26,14 @@ const cols: { title: string; links: { href: string; label: string; external?: bo
   },
 ];
 
-export function BrandFooter() {
+export async function BrandFooter() {
+  const products = await getVisibleProducts();
+  // Products column follows /admin visibility; it sits second, after Services.
+  const cols: Col[] = [
+    staticCols[0],
+    ...(products.length ? [{ title: "Products", links: products.map((p) => ({ href: `/products/${p.slug}/`, label: p.name })) }] : []),
+    ...staticCols.slice(1),
+  ];
   const social = socials.filter((s) => s.url);
   return (
     <footer className="border-t border-iv-line bg-iv-paper">
