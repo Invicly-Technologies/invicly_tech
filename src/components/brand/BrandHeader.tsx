@@ -29,7 +29,10 @@ export function BrandHeader() {
 
   useEffect(() => {
     if (!open) return;
-    document.body.style.overflow = "hidden";
+    // Lock <html>, not <body>: html has overflow-x: clip, so overflow on body would make body its own
+    // scroll box and the sticky header would scroll out of view while the menu is open.
+    const root = document.documentElement;
+    root.style.overflow = "hidden";
     panelRef.current?.querySelector<HTMLElement>("a")?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -39,12 +42,13 @@ export function BrandHeader() {
     };
     window.addEventListener("keydown", onKey);
     return () => {
-      document.body.style.overflow = "";
+      root.style.overflow = "";
       window.removeEventListener("keydown", onKey);
     };
   }, [open]);
 
   return (
+    <>
     <header
       className={`sticky top-0 z-50 border-b transition-colors duration-300 ${
         scrolled || open ? "border-iv-line bg-iv-paper/95 backdrop-blur-sm" : "border-transparent bg-iv-paper"
@@ -79,7 +83,8 @@ export function BrandHeader() {
 
         <div className="flex items-center gap-2">
           <ThemeToggle className="!h-11 !w-11 !rounded-md !border-iv-line !text-iv-ink hover:!translate-y-0 hover:!border-iv-ink hover:!shadow-none" />
-          <Link href="/contact/" className="iv-btn iv-btn-primary hidden !min-h-11 sm:inline-flex">
+          {/* max-sm:!hidden: the unlayered .iv-btn rule sets display and would beat a plain `hidden`. */}
+          <Link href="/contact/" className="iv-btn iv-btn-primary !min-h-11 max-sm:!hidden">
             Start a project
           </Link>
           <button
@@ -98,14 +103,18 @@ export function BrandHeader() {
           </button>
         </div>
       </div>
+    </header>
 
+      {/* Kept outside <header>: the header's backdrop-blur makes it the containing block for fixed
+          children, which squeezed this panel into the 72px bar so the menu never showed on phones. */}
       <div
         id="brand-mobile-nav"
         ref={panelRef}
         hidden={!open}
-        className="fixed inset-x-0 bottom-0 top-[72px] overflow-y-auto border-t border-iv-line bg-iv-paper lg:hidden"
+        data-lenis-prevent
+        className="fixed inset-x-0 bottom-0 top-[72px] z-40 overflow-y-auto overscroll-contain border-t border-iv-line bg-iv-paper lg:hidden"
       >
-        <nav aria-label="Mobile" className="iv-wrap py-6">
+        <nav aria-label="Mobile" className="iv-wrap pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-6">
           <ul>
             {brandNav.map((n) => (
               <li key={n.href} className="border-b border-iv-line">
@@ -125,6 +134,6 @@ export function BrandHeader() {
           </Link>
         </nav>
       </div>
-    </header>
+    </>
   );
 }

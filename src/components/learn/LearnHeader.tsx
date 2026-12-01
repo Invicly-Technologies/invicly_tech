@@ -9,6 +9,7 @@ import { ThemeToggle } from "@/components/learn/ThemeToggle";
 import { BlogSearch } from "@/components/learn/BlogSearch";
 import { clearSessionCache, useLearnSession } from "@/components/learn/session";
 import { cn } from "@/lib/cn";
+import { brandNav as siteNav } from "@/data/site";
 
 export function LearnHeader() {
   const { user, loaded } = useLearnSession();
@@ -127,13 +128,28 @@ export function LearnHeader() {
       </div>
 
       {open && (
-        <nav aria-label="Learn mobile" className="wrap flex flex-col gap-1 border-t border-fg/10 pb-5 pt-3 md:hidden">
+        <nav
+          aria-label="Learn mobile"
+          data-lenis-prevent
+          className="wrap flex max-h-[calc(100dvh-4rem)] flex-col gap-1 overflow-y-auto overscroll-contain border-t border-fg/10 pb-5 pt-3 md:hidden"
+        >
           <BlogSearch className="mb-2" />
           {links.map((l) => (
             <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="flex min-h-12 items-center gap-3 rounded-xl px-3 font-semibold hover:bg-fg/5">
               <l.icon size={18} aria-hidden /> {l.label}
             </Link>
           ))}
+          {/* On phones this menu is the only way back to the rest of the Invicly site. */}
+          <p className="mt-3 px-3 text-xs font-semibold uppercase tracking-wider text-quiet">Invicly Technologies</p>
+          <div className="grid grid-cols-2 gap-1">
+            {siteNav
+              .filter((n) => n.href !== "/learn/" && n.href !== "/blog/")
+              .map((n) => (
+                <Link key={n.href} href={n.href} onClick={() => setOpen(false)} className="flex min-h-11 items-center rounded-xl px-3 text-[15px] font-semibold text-muted hover:bg-fg/5 hover:text-fg">
+                  {n.label}
+                </Link>
+              ))}
+          </div>
           {user ? (
             <>
             <Link href="/learn/account/" onClick={() => setOpen(false)} className="flex min-h-12 items-center gap-3 rounded-xl px-3 font-semibold hover:bg-fg/5">
