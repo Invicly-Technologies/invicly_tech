@@ -4,6 +4,7 @@ import "./globals.css";
 import { site } from "@/data/site";
 import { themeBootScript } from "@/lib/learn/theme";
 import { ScrollbarAutoHide } from "@/components/layout/ScrollbarAutoHide";
+import { ViewBeacon } from "@/components/layout/ViewBeacon";
 import { SiteBackground } from "@/components/layout/SiteBackground";
 
 const manropeDisplay = Manrope({ subsets: ["latin"], weight: ["500", "600", "700", "800"], variable: "--font-manrope-display", display: "swap" });
@@ -102,6 +103,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         {children}
         <ScrollbarAutoHide />
+        <ViewBeacon />
       </body>
     </html>
   );

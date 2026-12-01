@@ -5,6 +5,9 @@ import { revalidatePath, revalidateTag } from "next/cache";
 import { products, type ProductSlug } from "@/data/products";
 import { adminConfigured, checkCredentials, createAdminSession, destroyAdminSession, requireAdmin } from "@/lib/admin-auth";
 import { VISIBILITY_TAG, writeVisibility } from "@/lib/product-visibility";
+import { getPost, postHref } from "@/data/learn/blog";
+import { deleteUser, getUser } from "@/lib/admin-data";
+import { saveSeoOverride, SEO_TAG, splitKeywords } from "@/lib/seo-overrides";
 
 export type LoginState = { error: string } | undefined;
 
@@ -51,4 +54,53 @@ export async function setProductVisibility(form: FormData) {
   // Refresh every cached page that lists products: home, products, footer, sitemap and the rest.
   revalidateTag(VISIBILITY_TAG);
   revalidatePath("/", "layout");
+}
+
+export type SeoState = { ok?: string; error?: string } | undefined;
+
+/** Saves (or with "clear", removes) the SEO settings of one blog post. */
+export async function saveSeo(_prev: SeoState, form: FormData): Promise<SeoState> {
+  await requireAdmin();
+  const post = getPost(String(form.get("slug") ?? ""));
+  if (!post) return { error: "Unknown post." };
+  const path = postHref(post.slug);
+  const reset = form.get("clear") === "1";
+  const clean = (k: string, max: number) => (reset ? "" : String(form.get(k) ?? "").replace(/\s+/g, " ").trim().slice(0, max));
+  const value = {
+    title: clean("title", 120),
+    description: clean("description", 320),
+    keywords: splitKeywords(clean("keywords", 500)).join(", "),
+    noindex: !reset && form.get("noindex") === "on",
+  };
+  try {
+    await saveSeoOverride(path, value);
+  } catch (err) {
+    return { error: `Could not save: ${err instanceof Error ? err.message : String(err)}` };
+  }
+  revalidateTag(SEO_TAG);
+  revalidatePath(path);
+  revalidatePath("/sitemap.xml");
+  revalidatePath(`/admin/posts/${post.slug}/`);
+  const empty = !value.title && !value.description && !value.keywords && !value.noindex;
+  return { ok: empty ? "Using the built-in values again." : "Saved. The live post updates within five minutes." };
+}
+
+export type DeleteState = { error: string } | undefined;
+
+/** Deletes a Learn account after the admin types its email address to confirm. */
+export async function deleteUserAction(_prev: DeleteState, form: FormData): Promise<DeleteState> {
+  await requireAdmin();
+  const id = String(form.get("id") ?? "");
+  const typed = String(form.get("confirm") ?? "").trim().toLowerCase();
+  let email: string | null;
+  try {
+    const user = await getUser(id);
+    if (!user) return { error: "This account no longer exists." };
+    if (typed !== user.email.toLowerCase()) return { error: "The email you typed does not match this account." };
+    email = await deleteUser(id);
+  } catch (err) {
+    return { error: `Could not delete: ${err instanceof Error ? err.message : String(err)}` };
+  }
+  revalidatePath("/admin", "layout");
+  redirect(`/admin/users/?deleted=${encodeURIComponent(email ?? "")}`);
 }

@@ -4,12 +4,15 @@ import { services } from "@/data/services";
 import { site } from "@/data/site";
 import { paths } from "@/data/learn/paths";
 import { posts, postHref, seriesHref, BLOG_MODIFIED } from "@/data/learn/blog";
+import { getSeoOverrides } from "@/lib/seo-overrides";
 
 // Rebuilt hourly so products hidden on /admin drop out.
 export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const products = await getVisibleProducts();
+  // Posts set to "hide from search engines" on /admin/posts are left out.
+  const seo = await getSeoOverrides();
   // A stable date (not the build time): Google ignores lastmod values that change on every deploy.
   const lastModified = new Date(`${BLOG_MODIFIED}T00:00:00Z`);
   const entry = (path: string, priority: number, changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"] = "monthly", images?: string[]) => ({
@@ -33,6 +36,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...paths.map((p) => entry(`/learn/paths/${p.slug}/`, 0.8, "weekly")),
     entry("/blog/", 0.9, "weekly"),
     ...paths.map((p) => entry(seriesHref(p.slug), 0.7, "weekly")),
-    ...posts.map((p) => entry(postHref(p.slug), 0.8, "monthly", [`${site.url}${postHref(p.slug)}og.png`])),
+    ...posts.filter((p) => !seo[postHref(p.slug)]?.noindex).map((p) => entry(postHref(p.slug), 0.8, "monthly", [`${site.url}${postHref(p.slug)}og.png`])),
   ];
 }
