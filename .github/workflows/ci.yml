@@ -1,7 +1,8 @@
 name: CI
 
-# Checks every push and pull request: types, Learn content, tests, and a production build.
-# Deploys stay manual (see README, "Git and deploys").
+# Every push and pull request: types, Learn content, tests and a production build.
+# Pushes to main then deploy the build to Google Cloud Run (production). Authentication uses workload identity
+# federation (no stored keys): only this repository's main branch can use the github-deployer service account.
 on:
   push:
     branches: ["**"]
@@ -54,3 +55,55 @@ jobs:
         run: npm run build
         env:
           NEXT_TELEMETRY_DISABLED: "1"
+      - name: Keep the build for the deploy job
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: next-build
+          include-hidden-files: true
+          retention-days: 1
+          path: |
+            .next/standalone
+            .next/static
+            public
+
+  deploy:
+    name: Deploy to production
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: production
+      url: https://www.invicly.com
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      IMAGE: us-east1-docker.pkg.dev/project-b5bad7ef-68f4-417d-9f8/invicly/invicly-web:${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: next-build
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/458113946612/locations/global/workloadIdentityPools/github/providers/invicly-tech
+          service_account: github-deployer@project-b5bad7ef-68f4-417d-9f8.iam.gserviceaccount.com
+      - uses: google-github-actions/setup-gcloud@v2
+      - name: Build and push the image
+        run: |
+          gcloud auth configure-docker us-east1-docker.pkg.dev --quiet
+          docker build -t "$IMAGE" .
+          docker push "$IMAGE"
+      - name: Deploy to Cloud Run
+        run: gcloud run services update invicly-web --region us-east1 --image "$IMAGE" --quiet
+      - name: Smoke test
+        run: |
+          for path in / /learn/ /blog/ /admin/login/; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" "https://www.invicly.com$path")
+            echo "$code $path"; [ "$code" = "200" ] || exit 1
+          done

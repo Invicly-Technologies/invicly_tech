@@ -12,6 +12,10 @@ export const metadata: Metadata = {
   openGraph: siteOg("/work/", { title: "Our work | Invicly Technologies" }),
 };
 
+// Rendered per request (from the cached list), never at build time: the build has no database, so a prerendered
+// copy would be an empty 404 until it revalidated, which showed "page not found" right after every deploy.
+export const dynamic = "force-dynamic";
+
 /** Demo and client sites, managed on /admin/work. The page returns 404 while no site is shown. */
 export default async function WorkPage() {
   const items = await getVisibleShowcase();

@@ -77,7 +77,7 @@ scroll when they don't fit. Verify with real screenshots (Playwright with the in
 
 ## Before you finish a change
 
-1. `npm run lint` (type check) and `npm test` pass. CI (`.github/workflows/ci.yml`) runs these, the content check and a build on every push.
+1. `npm run lint` (type check) and `npm test` pass. CI (`.github/workflows/ci.yml`) runs these, the content check and a build on every push, and deploys `main` to production when all pass.
 2. `npm run build` passes for anything touching routes, data loading, metadata or the sitemap.
 3. Look at the changed pages at phone and desktop width, light and dark.
 4. If you edit Learn/blog content, run `npm run content:check`.

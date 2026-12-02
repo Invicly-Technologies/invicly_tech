@@ -129,15 +129,14 @@ The form on `/contact/` posts to the site's own endpoint, `POST /api/contact/` (
 
 - **Repository**: `github.com/Invicly-Technologies/invicly_tech`, pushed over SSH using the `github-invicly` host alias. `main` is the live branch.
 - **Commits** are authored as `Invicly <inviclytech@gmail.com>`, with no co-author or attribution lines.
-- **CI** (`.github/workflows/ci.yml`): every push and pull request runs the type check, the content check, `npm test` and a production build. Fix a red run before deploying.
-- **Hosting**: Google Cloud Run service `invicly-web` in `us-east1`, project `project-b5bad7ef-68f4-417d-9f8`. The image is built from `.next/standalone` (see `Dockerfile`) and stored in Artifact Registry repository `invicly`.
-- **Deploy** (manual, after CI is green):
+- **CI/CD** (`.github/workflows/ci.yml`): every push and pull request runs the type check, the content check, `npm test` and a production build. A push to `main` that passes all of them is then deployed to production automatically: the build is packed into an image (`Dockerfile`), pushed to Artifact Registry repository `invicly`, rolled out to the Cloud Run service `invicly-web` (us-east1) and smoke-tested. GitHub signs in to Google Cloud with workload identity federation (pool `github`, provider `invicly-tech`, service account `github-deployer`), so there are no stored keys, and only `main` of this repository can deploy.
+- **Manual deploy** (only if CI is unavailable):
   ```bash
   npm run build
   IMG=us-east1-docker.pkg.dev/project-b5bad7ef-68f4-417d-9f8/invicly/invicly-web:$(git rev-parse --short HEAD)
   docker build -t $IMG . && docker push $IMG
   gcloud run services update invicly-web --region us-east1 --image $IMG
   ```
-  Roll back with `gcloud run services update-traffic invicly-web --region us-east1 --to-revisions <previous-revision>=100`.
+- **Roll back**: `gcloud run services update-traffic invicly-web --region us-east1 --to-revisions <previous-revision>=100` (list revisions with `gcloud run revisions list --service invicly-web --region us-east1`).
 - **Domain**: DNS for `invicly.com` is on Cloudflare (BigRock is only the registrar). `invicly.com` and `www` point to Cloud Run domain mappings; `invicly.com` redirects to `www.invicly.com` (`src/middleware.ts`). `flow.`, `spendly.` and `unreel.` are separate Cloud Run services.
 - **Environment variables**: see `.env.example`. They are set on the Cloud Run service (`gcloud run services update --update-env-vars`). Rotating `LEARN_AUTH_SECRET` logs everyone out.
