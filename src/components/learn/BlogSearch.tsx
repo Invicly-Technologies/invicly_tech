@@ -33,7 +33,8 @@ export function searchRows<T>(rows: T[], q: string, fields: (r: T) => { title: s
 }
 
 /** Search box with instant results. Enter (with nothing highlighted) opens the full blog list filtered by the query. */
-export function BlogSearch({ size = "sm", className, autoFocus }: { size?: "sm" | "lg"; className?: string; autoFocus?: boolean }) {
+/** `count`: number of articles, shown rounded down ("900+") in the large search box. */
+export function BlogSearch({ size = "sm", className, autoFocus, count }: { size?: "sm" | "lg"; className?: string; autoFocus?: boolean; count?: number }) {
   const router = useRouter();
   const [rows, setRows] = useState<Row[] | null>(null);
   const [q, setQ] = useState("");
@@ -113,7 +114,7 @@ export function BlogSearch({ size = "sm", className, autoFocus }: { size?: "sm" 
             input.current?.blur();
           }
         }}
-        placeholder={lg ? "Search 600+ articles…" : "Search the blog…"}
+        placeholder={lg ? (count ? `Search ${Math.floor(count / 50) * 50}+ articles…` : "Search all articles…") : "Search the blog…"}
         aria-label="Search blog articles"
         role="combobox"
         aria-expanded={open && results.length > 0}

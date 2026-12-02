@@ -12,7 +12,8 @@ import { JsonLd, abs, breadcrumbLd, organizationRef } from "@/lib/seo";
 import { visualHref } from "@/data/learn/blog";
 import { ContinueLearning, LearnedTick, ModuleProgress } from "@/components/learn/ExplainerUI";
 
-export const dynamicParams = false;
+// Known pages are prerendered from generateStaticParams; unknown ones fall through to notFound() below.
+// Not `dynamicParams = false`: with it, an admin save (revalidatePath/revalidateTag) re-rendered these pages as 404.
 export function generateStaticParams() {
   return paths.map((p) => ({ slug: p.slug }));
 }

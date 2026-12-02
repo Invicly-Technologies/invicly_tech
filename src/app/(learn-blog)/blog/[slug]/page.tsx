@@ -4,7 +4,8 @@ import { BLOG_MODIFIED, getPost, posts, postHref } from "@/data/learn/blog";
 import { ExplainerArticle } from "@/components/learn/ExplainerArticle";
 import { getSeoOverride, splitKeywords } from "@/lib/seo-overrides";
 
-export const dynamicParams = false;
+// Known pages are prerendered from generateStaticParams; unknown ones fall through to notFound() below.
+// Not `dynamicParams = false`: with it, an admin save (revalidatePath/revalidateTag) re-rendered these pages as 404.
 // SEO set on /admin/posts reaches every server within five minutes (right away on the one that saved it).
 export const revalidate = 300;
 const BUILT = BLOG_MODIFIED;

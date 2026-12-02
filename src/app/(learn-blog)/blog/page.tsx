@@ -36,7 +36,7 @@ export default function BlogIndex() {
         <p className="mt-4 text-lg leading-relaxed text-muted">
           {posts.length} short guides across {paths.length} subjects. Every article has a diagram you can step through, key-term flashcards and questions to check yourself.
         </p>
-        <BlogSearch size="lg" className="mt-7 max-w-2xl" />
+        <BlogSearch size="lg" className="mt-7 max-w-2xl" count={posts.length} />
         <p className="mt-2.5 text-sm text-quiet">Try docker, subnetting or react hooks.</p>
       </header>
       </div>

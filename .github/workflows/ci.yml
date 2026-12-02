@@ -102,10 +102,13 @@ jobs:
           docker build -t "$IMAGE" .
           docker push "$IMAGE"
       - name: Deploy to Cloud Run
-        run: gcloud run services update invicly-web --region us-east1 --image "$IMAGE" --quiet
+        run: |
+          gcloud run services update invicly-web --region us-east1 --image "$IMAGE" --quiet
+          # Send all traffic to the new revision, even if an earlier rollback pinned an older one.
+          gcloud run services update-traffic invicly-web --region us-east1 --to-latest --quiet
       - name: Smoke test
         run: |
-          for path in / /learn/ /blog/ /admin/login/; do
+          for path in / /learn/ /blog/ /admin/login/ /learn/paths/sql-postgresql/ /blog/series/devops-with-python/ /sitemap.xml; do
             code=$(curl -s -o /dev/null -w "%{http_code}" "https://www.invicly.com$path")
             echo "$code $path"; [ "$code" = "200" ] || exit 1
           done

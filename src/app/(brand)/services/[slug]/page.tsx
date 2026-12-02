@@ -8,7 +8,8 @@ import { JsonLd, abs, breadcrumbLd, organizationRef, siteOg } from "@/lib/seo";
 import { Breadcrumb, CtaBand, Faq, Arrow } from "@/components/brand/ui";
 
 type Params = { slug: string };
-export const dynamicParams = false;
+// Known pages are prerendered from generateStaticParams; unknown ones fall through to notFound() below.
+// Not `dynamicParams = false`: with it, an admin save (revalidatePath/revalidateTag) re-rendered these pages as 404.
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
 }

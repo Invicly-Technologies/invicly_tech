@@ -9,7 +9,8 @@ import { ProductFrame } from "@/components/brand/ProductFrame";
 
 type Params = { slug: string };
 
-export const dynamicParams = false;
+// Known pages are prerendered from generateStaticParams; unknown ones fall through to notFound() below.
+// Not `dynamicParams = false`: with it, an admin save (revalidatePath/revalidateTag) re-rendered these pages as 404.
 export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
 }

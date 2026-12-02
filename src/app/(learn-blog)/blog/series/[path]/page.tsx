@@ -6,7 +6,8 @@ import { postFor, postHref, postsForPath, seriesHref } from "@/data/learn/blog";
 import { PathIcon } from "@/components/learn/bits";
 import { JsonLd, abs, breadcrumbLd } from "@/lib/seo";
 
-export const dynamicParams = false;
+// Known pages are prerendered from generateStaticParams; unknown ones fall through to notFound() below.
+// Not `dynamicParams = false`: with it, an admin save (revalidatePath/revalidateTag) re-rendered these pages as 404.
 export function generateStaticParams() {
   return paths.map((p) => ({ path: p.slug }));
 }
