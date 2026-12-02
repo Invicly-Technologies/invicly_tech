@@ -1,9 +1,9 @@
 export const site = {
-  name: "Invicly Tech",
+  name: "Invicly Technologies",
   shortName: "Invicly",
   tagline: "Think. Build. Invicly.",
   description:
-    "Invicly Tech is a product and services company. We build our own software products, and we build websites, apps and cloud setups for businesses.",
+    "Invicly Technologies is a product and services company. We build our own software products, and we build websites, apps and cloud setups for businesses.",
   url: "https://www.invicly.com",
   email: "inviclytech@gmail.com",
   replyTime: "Within one business day",
@@ -66,6 +66,8 @@ export const brandNav = [
   { href: "/", label: "Home" },
   { href: "/services/", label: "Services" },
   { href: "/products/", label: "Products" },
+  // Shown only while at least one site is visible on /admin/work (see the (brand) layout).
+  { href: "/work/", label: "Work" },
   { href: "/learn/", label: "Learn" },
   { href: "/blog/", label: "Insights" },
   { href: "/about/", label: "About" },

@@ -11,7 +11,8 @@ function isActive(pathname: string, href: string) {
   return pathname.startsWith(href.replace(/\/$/, ""));
 }
 
-export function BrandHeader() {
+/** `items` lets the server layout drop links that would lead to an empty page (Work with no sites). */
+export function BrandHeader({ items = brandNav }: { items?: typeof brandNav }) {
   const pathname = usePathname() ?? "/";
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -61,7 +62,7 @@ export function BrandHeader() {
 
         <nav aria-label="Main" className="hidden lg:block">
           <ul className="flex items-center gap-1">
-            {brandNav.map((n) => {
+            {items.map((n) => {
               const active = isActive(pathname, n.href);
               return (
                 <li key={n.href}>
@@ -116,7 +117,7 @@ export function BrandHeader() {
       >
         <nav aria-label="Mobile" className="iv-wrap pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-6">
           <ul>
-            {brandNav.map((n) => (
+            {items.map((n) => (
               <li key={n.href} className="border-b border-iv-line">
                 <Link
                   href={n.href}

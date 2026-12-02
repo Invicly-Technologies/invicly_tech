@@ -3,6 +3,7 @@ import { FullLogo } from "@/components/ui/Logo";
 import { site, socials } from "@/data/site";
 import { services } from "@/data/services";
 import { getVisibleProducts } from "@/lib/product-visibility";
+import { getVisibleShowcase } from "@/lib/showcase";
 
 type Col = { title: string; links: { href: string; label: string; external?: boolean }[] };
 
@@ -27,12 +28,14 @@ const staticCols: Col[] = [
 ];
 
 export async function BrandFooter() {
-  const products = await getVisibleProducts();
-  // Products column follows /admin visibility; it sits second, after Services.
+  const [products, work] = await Promise.all([getVisibleProducts(), getVisibleShowcase()]);
+  // Products column follows /admin visibility; it sits second, after Services. "Our work" appears once a site is shown.
+  const company = staticCols[2];
   const cols: Col[] = [
     staticCols[0],
     ...(products.length ? [{ title: "Products", links: products.map((p) => ({ href: `/products/${p.slug}/`, label: p.name })) }] : []),
-    ...staticCols.slice(1),
+    staticCols[1],
+    work.length ? { ...company, links: [{ href: "/work/", label: "Our work" }, ...company.links] } : company,
   ];
   const social = socials.filter((s) => s.url);
   return (

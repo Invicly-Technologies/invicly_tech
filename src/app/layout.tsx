@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono, Manrope } from "next/font/google";
 import "./globals.css";
-import { site } from "@/data/site";
+import { site, socials } from "@/data/site";
 import { themeBootScript } from "@/lib/learn/theme";
 import { ScrollbarAutoHide } from "@/components/layout/ScrollbarAutoHide";
 import { ViewBeacon } from "@/components/layout/ViewBeacon";
@@ -13,12 +13,13 @@ const jetbrains = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], v
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: "Invicly Tech | Think. Build. Invicly.", template: "%s | Invicly Tech" },
+  title: { default: "Invicly Technologies | Think. Build. Invicly.", template: "%s | Invicly Technologies" },
   description: site.description,
   applicationName: site.name,
   // No site-wide canonical here: each page declares its own, otherwise every page would point at the home page.
   keywords: [
     "Invicly",
+    "Invicly Technologies",
     "Invicly Tech",
     "Invicly Learn",
     "software company",
@@ -43,9 +44,9 @@ export const metadata: Metadata = {
     type: "website",
     siteName: site.name,
     url: site.url,
-    title: "Invicly Tech | Think. Build. Invicly.",
+    title: "Invicly Technologies | Think. Build. Invicly.",
     description: site.description,
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Invicly Tech: Think. Build. Invicly." }],
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Invicly Technologies: Think. Build. Invicly." }],
   },
   twitter: { card: "summary_large_image", images: ["/og.png"] },
 };
@@ -66,12 +67,14 @@ const jsonLd = {
   "@type": "Organization",
   "@id": `${site.url}/#organization`,
   name: site.name,
-  alternateName: ["Invicly", "Invicly Tech Global Softwares"],
+  alternateName: ["Invicly", "Invicly Tech", "Invicly Tech Global Softwares"],
   url: site.url,
   logo: `${site.url}/brand/invicly-mark.png`,
   email: site.email,
   slogan: site.tagline,
   contactPoint: [{ "@type": "ContactPoint", email: site.email, contactType: "customer support" }],
+  // Official profiles (filled in src/data/site.ts) help search engines connect the brand to this site.
+  ...(socials.some((s) => s.url) ? { sameAs: socials.filter((s) => s.url).map((s) => s.url) } : {}),
     },
     {
       "@type": "WebSite",

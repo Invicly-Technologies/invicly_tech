@@ -143,7 +143,7 @@ export function LearnHeader() {
           <p className="mt-3 px-3 text-xs font-semibold uppercase tracking-wider text-quiet">Invicly Technologies</p>
           <div className="grid grid-cols-2 gap-1">
             {siteNav
-              .filter((n) => n.href !== "/learn/" && n.href !== "/blog/")
+              .filter((n) => n.href !== "/learn/" && n.href !== "/blog/" && n.href !== "/work/")
               .map((n) => (
                 <Link key={n.href} href={n.href} onClick={() => setOpen(false)} className="flex min-h-11 items-center rounded-xl px-3 text-[15px] font-semibold text-muted hover:bg-fg/5 hover:text-fg">
                   {n.label}

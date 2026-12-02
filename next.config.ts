@@ -10,7 +10,11 @@ const nextConfig: NextConfig = {
   htmlLimitedBots: /.*/,
   images: { unoptimized: true },
   // Tree-shake big UI libraries so less JavaScript ships and pages respond to taps sooner.
-  experimental: { optimizePackageImports: ["framer-motion", "lucide-react"] },
+  experimental: {
+    optimizePackageImports: ["framer-motion", "lucide-react"],
+    // Admin uploads preview screenshots (up to 3 MB) through a server action.
+    serverActions: { bodySizeLimit: "4mb" },
+  },
   // Addresses from the previous version of invicly.com that search engines still list. Each goes to the
   // closest page that exists now (308 permanent, so Google updates its index).
   async redirects() {

@@ -148,3 +148,42 @@ export async function deleteUser(id: string): Promise<string | null> {
   const rows = await sql`DELETE FROM users WHERE id = ${id} RETURNING email::text AS email`;
   return (rows[0]?.email as string) ?? null;
 }
+
+export type LearnPeriod = {
+  newUsers: number;
+  newUsersPrev: number;
+  active: number;
+  activePrev: number;
+  studyHours: number;
+  studyHoursPrev: number;
+  totalUsers: number;
+  /** Total real users at the end of each day of the period (for the growth line). */
+  cumulative: { day: string; views: number }[];
+  signups: { day: string; views: number }[];
+};
+
+/** Invicly Learn growth for the last `days` days compared with the period before (test accounts excluded). */
+export async function learnPeriod(days: number): Promise<LearnPeriod> {
+  const real = `email::text NOT ILIKE '${TEST_EMAIL}'`;
+  const [r] = await sql.query(
+    `SELECT
+       (SELECT count(*) FROM users WHERE ${real} AND created_at > now() - make_interval(days => $1))::int AS "newUsers",
+       (SELECT count(*) FROM users WHERE ${real} AND created_at <= now() - make_interval(days => $1) AND created_at > now() - make_interval(days => 2 * $1))::int AS "newUsersPrev",
+       (SELECT count(DISTINCT user_id) FROM study_logs WHERE created_at > now() - make_interval(days => $1))::int AS active,
+       (SELECT count(DISTINCT user_id) FROM study_logs WHERE created_at <= now() - make_interval(days => $1) AND created_at > now() - make_interval(days => 2 * $1))::int AS "activePrev",
+       (SELECT coalesce(sum(minutes), 0) FROM study_logs WHERE created_at > now() - make_interval(days => $1))::float8 / 60 AS "studyHours",
+       (SELECT coalesce(sum(minutes), 0) FROM study_logs WHERE created_at <= now() - make_interval(days => $1) AND created_at > now() - make_interval(days => 2 * $1))::float8 / 60 AS "studyHoursPrev",
+       (SELECT count(*) FROM users WHERE ${real})::int AS "totalUsers"`,
+    [days],
+  );
+  const signups = (await sql.query(
+    `SELECT d::date::text AS day, count(u.id)::int AS views
+     FROM generate_series((now() AT TIME ZONE 'Asia/Kolkata')::date - ($1::int - 1), (now() AT TIME ZONE 'Asia/Kolkata')::date, interval '1 day') AS d
+     LEFT JOIN users u ON (u.created_at AT TIME ZONE 'Asia/Kolkata')::date = d::date AND u.${real}
+     GROUP BY d ORDER BY d`,
+    [days],
+  )) as { day: string; views: number }[];
+  let running = (r.totalUsers as number) - signups.reduce((s, d) => s + d.views, 0);
+  const cumulative = signups.map((d) => ({ day: d.day, views: (running += d.views) }));
+  return { ...(r as Omit<LearnPeriod, "cumulative" | "signups">), signups, cumulative };
+}
