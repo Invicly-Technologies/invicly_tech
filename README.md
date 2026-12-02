@@ -2,7 +2,7 @@
 
 The website for **Invicly Tech** ("Think. Build. Invicly."): the company site, **Invicly Learn** (free learning paths and a study tracker) and the **Invicly Blog** (600+ visual guides).
 
-Next.js 15 (App Router) · TypeScript · Tailwind CSS v4 · Framer Motion · Neon Postgres · deployed on Vercel.
+Next.js 15 (App Router) · TypeScript · Tailwind CSS v4 · PostgreSQL · deployed on Google Cloud Run.
 
 ## Quick start
 
@@ -15,9 +15,10 @@ npm run dev                  # http://localhost:3000
 | Command | What it does |
 | --- | --- |
 | `npm run dev` | Development server |
-| `npm run build` | Production build (prerenders ~1,300 pages) |
+| `npm run build` | Production build (prerenders about 2,000 pages) |
 | `npm start` | Runs the production build locally |
 | `npm run lint` | Type-checks the project (`tsc --noEmit`) |
+| `npm test` | Unit and content-integrity tests in `tests/` (Node's test runner) |
 | `npm run content:check` | Validates all article content (shape, quiz answers, diagram sizes, plain-text rules) |
 | `npm run content:index` | Regenerates `src/data/learn/extra/parts/index.ts` after adding article files |
 
@@ -66,8 +67,8 @@ The 21 remaining topics are in the Ethical Hacking path (web testing, exploitati
   - Mind maps: `MindMap.tsx`.
   - Export as Markdown, or PDF via `/learn-export/<planId>/`.
 - **"Mark as learned"** on articles and the per-module progress on path roadmaps are stored in the browser (`localStorage`, `il-learned:<path>`). They are separate from signed-in plan progress.
-- **Database**: Neon project `invicly-learn` (aws-us-east-1). Tables: `users`, `auth_codes`, `plans`, `plan_items`, `plan_subtopics`, `plan_links`, `study_logs`, `active_timers`. Functions run in `iad1` (`vercel.json`), next to the database.
-- **Cold starts**: on Neon's free plan the database sleeps after about 5 idle minutes and the first query takes several seconds. The login, signup and reset pages call `POST /learn/api/warm/` as soon as they open (`DbWarmup.tsx`), so the database is awake by the time the form is sent.
+- **Database**: PostgreSQL 18 on the Google Cloud VM `invicly-db` (us-east1, private network only), database `invicly`. Tables: `users`, `auth_codes`, `plans`, `plan_items`, `plan_subtopics`, `plan_links`, `study_logs`, `active_timers`, plus the admin tables `site_*`. Backed up nightly to Cloud Storage.
+- **Cold starts**: the login, signup and reset pages call `POST /learn/api/warm/` as soon as they open (`DbWarmup.tsx`), so a sleeping Cloud Run instance is warm by the time the form is sent.
 
 ## Design system
 
@@ -107,7 +108,7 @@ The 21 remaining topics are in the Ethical Hacking path (web testing, exploitati
   - `lastmod` comes from `BLOG_MODIFIED` in `src/data/learn/blog.ts`. Bump it when articles change substantially.
   - `robots.txt` blocks account pages.
 - Share images are route handlers: `/learn/og.png`, `/learn/paths/<path>/og.png` and `/blog/<article>/og.png`.
-- **Search Console**: set `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` (and optionally the Bing one) in Vercel, deploy, verify, then submit `https://www.invicly.com/sitemap.xml`.
+- **Search Console**: the `invicly.com` domain is verified through a DNS TXT record in Cloudflare; then submit `https://www.invicly.com/sitemap.xml`.
 - **IndexNow** key file: `public/f522e415587fb2a8bb76ae11aeececd9.txt`.
 
 ## Contact form
@@ -126,9 +127,17 @@ The form on `/contact/` posts to the site's own endpoint, `POST /api/contact/` (
 
 ## Git and deploys
 
-- **Repository**: `github.com/Invicly-Technologies/invicly_tech`. Push `master` to `main` over SSH using the `github-invicly` host alias.
+- **Repository**: `github.com/Invicly-Technologies/invicly_tech`, pushed over SSH using the `github-invicly` host alias. `main` is the live branch.
 - **Commits** are authored as `Invicly <inviclytech@gmail.com>`, with no co-author or attribution lines.
-- **Deploys are automatic**: every push to `main` triggers a Vercel production build (about 8–10 minutes). Builds run one at a time, so several quick pushes queue up. Don't also run `vercel --prod` for the same commit; that only adds a duplicate build to the queue.
-- **Domain**: `invicly.com` is attached to the Vercel project `invicly-tech`. At the registrar: `A @ 76.76.21.21` and `CNAME www cname.vercel-dns.com`.
-  - Keep the existing `flow.`, `spendly.`, `kivo-control.` and `unreel.` records.
-- **Environment variables**: see `.env.example`. Set them in Vercel for Production and Preview. Rotating `LEARN_AUTH_SECRET` logs everyone out.
+- **CI** (`.github/workflows/ci.yml`): every push and pull request runs the type check, the content check, `npm test` and a production build. Fix a red run before deploying.
+- **Hosting**: Google Cloud Run service `invicly-web` in `us-east1`, project `project-b5bad7ef-68f4-417d-9f8`. The image is built from `.next/standalone` (see `Dockerfile`) and stored in Artifact Registry repository `invicly`.
+- **Deploy** (manual, after CI is green):
+  ```bash
+  npm run build
+  IMG=us-east1-docker.pkg.dev/project-b5bad7ef-68f4-417d-9f8/invicly/invicly-web:$(git rev-parse --short HEAD)
+  docker build -t $IMG . && docker push $IMG
+  gcloud run services update invicly-web --region us-east1 --image $IMG
+  ```
+  Roll back with `gcloud run services update-traffic invicly-web --region us-east1 --to-revisions <previous-revision>=100`.
+- **Domain**: DNS for `invicly.com` is on Cloudflare (BigRock is only the registrar). `invicly.com` and `www` point to Cloud Run domain mappings; `invicly.com` redirects to `www.invicly.com` (`src/middleware.ts`). `flow.`, `spendly.` and `unreel.` are separate Cloud Run services.
+- **Environment variables**: see `.env.example`. They are set on the Cloud Run service (`gcloud run services update --update-env-vars`). Rotating `LEARN_AUTH_SECRET` logs everyone out.

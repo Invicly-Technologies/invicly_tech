@@ -1,8 +1,8 @@
 # Invicly website: instructions for Claude
 
 invicly.com: the Invicly Technologies company site, Invicly Learn (`/learn/`) and the blog (`/blog/`).
-Next.js 15 App Router, TypeScript, Tailwind CSS v4, Neon Postgres. README.md covers commands and the
-Learn/blog content pipeline; parts of it predate the redesign (it still mentions `src/app/(site)` and Vercel).
+Next.js 15 App Router, TypeScript, Tailwind CSS v4, PostgreSQL, hosted on Google Cloud Run. README.md covers commands,
+the Learn/blog content pipeline, CI and deploys; parts of it predate the redesign (it still mentions `src/app/(site)`).
 
 ## Where things live
 
@@ -77,7 +77,7 @@ scroll when they don't fit. Verify with real screenshots (Playwright with the in
 
 ## Before you finish a change
 
-1. `npm run lint` (type check) passes.
+1. `npm run lint` (type check) and `npm test` pass. CI (`.github/workflows/ci.yml`) runs these, the content check and a build on every push.
 2. `npm run build` passes for anything touching routes, data loading, metadata or the sitemap.
 3. Look at the changed pages at phone and desktop width, light and dark.
 4. If you edit Learn/blog content, run `npm run content:check`.

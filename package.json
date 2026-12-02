@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "tsc --noEmit",
     "content:index": "python3 scripts/gen-extra-parts.py",
-    "content:check": "tsx scripts/validate-extra.ts src/data/learn/extra/*.ts src/data/learn/extra/parts/*/*.ts"
+    "content:check": "tsx scripts/validate-extra.ts src/data/learn/extra/*.ts src/data/learn/extra/parts/*/*.ts",
+    "test": "node --import tsx --test tests/*.test.ts"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.3",
