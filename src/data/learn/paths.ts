@@ -6,6 +6,9 @@ import linuxSystemProgrammingPath from "./more/linux-system-programming";
 import linuxAdministrationPath from "./more/linux-administration";
 import dataStructuresAlgorithmsPath from "./more/data-structures-algorithms";
 import computerNetworkingPath from "./more/computer-networking";
+import fastapiPythonAiBackendPath from "./more/fastapi-python-ai-backend";
+import azureCloudEngineeringPath from "./more/azure-cloud-engineering";
+import microsoftEntra365AdministrationPath from "./more/microsoft-entra-365-administration";
 
 export type { LearningPath, Module, Topic, Resource, PathCategory } from "./types";
 export { PATH_CATEGORIES } from "./types";
@@ -413,6 +416,9 @@ export const paths: LearningPath[] = [
   linuxAdministrationPath,
   dataStructuresAlgorithmsPath,
   computerNetworkingPath,
+  fastapiPythonAiBackendPath,
+  azureCloudEngineeringPath,
+  microsoftEntra365AdministrationPath,
 ];
 
 export function getPath(slug: string): LearningPath | undefined {
