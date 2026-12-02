@@ -9,6 +9,13 @@ import computerNetworkingPath from "./more/computer-networking";
 import fastapiPythonAiBackendPath from "./more/fastapi-python-ai-backend";
 import azureCloudEngineeringPath from "./more/azure-cloud-engineering";
 import microsoftEntra365AdministrationPath from "./more/microsoft-entra-365-administration";
+import promptEngineeringVibeCodingPath from "./more/prompt-engineering-vibe-coding";
+import n8nAiAutomationVoiceAgentsPath from "./more/n8n-ai-automation-voice-agents";
+import googleCloudEngineeringPath from "./more/google-cloud-engineering";
+import googleAdkPythonAgentsPath from "./more/google-adk-python-agents";
+import generativeAgenticAiRagPath from "./more/generative-agentic-ai-rag";
+import awsCloudEngineeringPath from "./more/aws-cloud-engineering";
+import aiMachineLearningPath from "./more/ai-machine-learning";
 
 export type { LearningPath, Module, Topic, Resource, PathCategory } from "./types";
 export { PATH_CATEGORIES } from "./types";
@@ -419,6 +426,13 @@ export const paths: LearningPath[] = [
   fastapiPythonAiBackendPath,
   azureCloudEngineeringPath,
   microsoftEntra365AdministrationPath,
+  aiMachineLearningPath,
+  awsCloudEngineeringPath,
+  generativeAgenticAiRagPath,
+  googleAdkPythonAgentsPath,
+  googleCloudEngineeringPath,
+  n8nAiAutomationVoiceAgentsPath,
+  promptEngineeringVibeCodingPath,
 ];
 
 export function getPath(slug: string): LearningPath | undefined {

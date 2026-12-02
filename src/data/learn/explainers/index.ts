@@ -22,6 +22,13 @@ import computerNetworking from "./computer-networking";
 import microsoftEntra365Administration from "./microsoft-entra-365-administration";
 import azureCloudEngineering from "./azure-cloud-engineering";
 import fastapiPythonAiBackend from "./fastapi-python-ai-backend";
+import promptEngineeringVibeCoding from "./prompt-engineering-vibe-coding";
+import n8nAiAutomationVoiceAgents from "./n8n-ai-automation-voice-agents";
+import googleCloudEngineering from "./google-cloud-engineering";
+import googleAdkPythonAgents from "./google-adk-python-agents";
+import generativeAgenticAiRag from "./generative-agentic-ai-rag";
+import awsCloudEngineering from "./aws-cloud-engineering";
+import aiMachineLearning from "./ai-machine-learning";
 
 /** Explainer content per path slug. */
 const registry: Record<string, ExplainerMap> = {
@@ -45,6 +52,13 @@ const registry: Record<string, ExplainerMap> = {
   "microsoft-entra-365-administration": microsoftEntra365Administration,
   "azure-cloud-engineering": azureCloudEngineering,
   "fastapi-python-ai-backend": fastapiPythonAiBackend,
+  "prompt-engineering-vibe-coding": promptEngineeringVibeCoding,
+  "n8n-ai-automation-voice-agents": n8nAiAutomationVoiceAgents,
+  "google-cloud-engineering": googleCloudEngineering,
+  "google-adk-python-agents": googleAdkPythonAgents,
+  "generative-agentic-ai-rag": generativeAgenticAiRag,
+  "aws-cloud-engineering": awsCloudEngineering,
+  "ai-machine-learning": aiMachineLearning,
 };
 
 export const topicSlug = (topicKey: string) => topicKey.replace("/", "--");
