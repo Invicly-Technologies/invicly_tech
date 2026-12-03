@@ -1,5 +1,6 @@
 import { BrandHeader } from "@/components/brand/BrandHeader";
 import { BrandFooter } from "@/components/brand/BrandFooter";
+import { ChatWidget } from "@/components/brand/ChatWidget";
 import { brandNav } from "@/data/site";
 import { getVisibleShowcase } from "@/lib/showcase";
 
@@ -18,6 +19,7 @@ export default async function BrandLayout({ children }: { children: React.ReactN
         {children}
       </main>
       <BrandFooter />
+      <ChatWidget />
     </div>
   );
 }

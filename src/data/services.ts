@@ -1,3 +1,5 @@
+import { site } from "./site";
+
 export type Service = {
   slug: string;
   title: string;
@@ -101,3 +103,12 @@ export const serviceOptions = [
   "Something else",
 ];
 
+
+/** Questions on /services/. The chat assistant answers from these too. */
+export const servicesFaq = [
+  { q: "Do you have a fixed price list?", a: "No. You get a quote after a short call, with a clear scope, timeline and price agreed before work starts." },
+  { q: "How quickly will you reply?", a: `${site.replyTime}. An engineer reads your message, not a sales script.` },
+  { q: "Who will I be talking to?", a: "The engineers who write the code and manage the servers." },
+  { q: "What happens after launch?", a: "We can host, update and monitor what we build: bug fixes, security updates and uptime alerts, on a monthly or on-demand plan." },
+  { q: "How can we work together?", a: "A fixed project with an agreed scope and price, a monthly retainer for support and new features, or consulting hours for a review or a one-off fix." },
+];

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getVisibleProducts, listNames } from "@/lib/product-visibility";
 import Link from "next/link";
-import { engagements, services } from "@/data/services";
+import { engagements, services, servicesFaq } from "@/data/services";
 import { capabilityGroups, process, site } from "@/data/site";
 import { JsonLd, abs, organizationRef, siteOg } from "@/lib/seo";
 import { PageHero, SectionHead, CtaBand, Faq, Arrow } from "@/components/brand/ui";
@@ -161,15 +161,7 @@ export default async function ServicesPage() {
         <div className="iv-wrap grid gap-10 lg:grid-cols-12">
           <h2 id="faq-h" className="iv-h2 lg:col-span-4">Questions.</h2>
           <div className="lg:col-span-7 lg:col-start-6">
-            <Faq
-              items={[
-                { q: "Do you have a fixed price list?", a: "No. You get a quote after a short call, with a clear scope, timeline and price agreed before work starts." },
-                { q: "How quickly will you reply?", a: `${site.replyTime}. An engineer reads your message, not a sales script.` },
-                { q: "Who will I be talking to?", a: "The engineers who write the code and manage the servers." },
-                { q: "What happens after launch?", a: "We can host, update and monitor what we build: bug fixes, security updates and uptime alerts, on a monthly or on-demand plan." },
-                { q: "How can we work together?", a: "A fixed project with an agreed scope and price, a monthly retainer for support and new features, or consulting hours for a review or a one-off fix." },
-              ]}
-            />
+            <Faq items={servicesFaq} />
           </div>
         </div>
       </section>
